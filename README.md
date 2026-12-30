@@ -2,7 +2,7 @@
 
 מחיר המלחמה: בחיים, בכסף ובשנים שיבואו.
 
-**האתר:** https://barakey82.github.io/al-heshbon-haatid/
+**האתר:** https://al-heshbon-haatid.netlify.app/
 
 | עמוד | תיקייה | מה יש בו |
 | --- | --- | --- |
