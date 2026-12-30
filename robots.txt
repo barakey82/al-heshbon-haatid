@@ -1,0 +1,3 @@
+User-agent: *
+Allow: /
+Sitemap: https://barakey82.github.io/al-heshbon-haatid/sitemap.xml

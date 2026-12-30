@@ -1,0 +1,664 @@
+<!DOCTYPE html>
+<html lang="he" dir="rtl"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>מחיר המלחמה: כל הנתונים | על חשבון העתיד</title>
+<meta name="description" content="האינפוגרפיקה המלאה: המחיר האנושי, תרחישי מה אם, המחיר המדיני, המחירון והחוב, עם מקור לכל נתון.">
+<link rel="canonical" href="https://barakey82.github.io/al-heshbon-haatid/data/">
+<link rel="icon" href="../favicon.svg" type="image/svg+xml">
+<meta name="theme-color" content="#0b0b0c">
+<meta property="og:type" content="website"><meta property="og:locale" content="he_IL"><meta property="og:site_name" content="על חשבון העתיד">
+<meta property="og:title" content="מחיר המלחמה: כל הנתונים | על חשבון העתיד"><meta property="og:description" content="האינפוגרפיקה המלאה: המחיר האנושי, תרחישי מה אם, המחיר המדיני, המחירון והחוב, עם מקור לכל נתון."><meta property="og:url" content="https://barakey82.github.io/al-heshbon-haatid/data/">
+<meta property="og:image" content="https://barakey82.github.io/al-heshbon-haatid/share.png"><meta property="og:image:width" content="1200"><meta property="og:image:height" content="630"><meta name="twitter:card" content="summary_large_image">
+<link rel="stylesheet" href="../fonts/fonts.css">
+<style>
+/* Layout: one ledger column. War costs in alert red, civilian life in blue, grief in light grey, on black. */
+:root{color-scheme:dark;
+  --bg:#0b0b0c; --paper:#171617; --ink:#efedec; --muted:#aaa6a5; --line:#3a3839;
+  --war:#f0485a; --war-soft:#31141a; --life:#7db8ee; --life-soft:#122539;
+  --grief:#d9d5d3; --grief-soft:#1f1d1e; --warn:#c9c4c2; --warn-soft:#2a2829;
+  --f-display:"Karantina","Assistant","Arial Hebrew",sans-serif;
+  --f-body:"Assistant","Arial Hebrew","Segoe UI",system-ui,sans-serif;
+}
+
+*{box-sizing:border-box}
+body{background:var(--bg);color:var(--ink);font-family:var(--f-body);font-size:17px;line-height:1.55;-webkit-font-smoothing:antialiased}
+.wrap{max-width:760px;margin:0 auto;padding-inline:16px;padding-block:20px 64px}
+h1,h2,h3{font-family:var(--f-display);font-weight:700;line-height:1;margin:0;text-wrap:balance}
+p{margin:0}
+a{color:inherit}
+sup a{text-decoration:none;color:var(--muted);font-size:11px;font-weight:700}
+:focus-visible{outline:3px solid var(--war);outline-offset:2px}
+
+nav.toc{position:sticky;top:env(safe-area-inset-top,0px);z-index:5;background:var(--bg);border-bottom:1px solid var(--line);margin-inline:-16px;padding:8px 16px;display:flex;gap:6px;overflow-x:auto;scrollbar-width:none}
+nav.toc::-webkit-scrollbar{display:none}
+nav.toc a{flex:none;text-decoration:none;font-size:14px;font-weight:600;color:var(--muted);padding:5px 11px;border-radius:999px;border:1px solid var(--line)}
+nav.toc a:hover{color:var(--ink);border-color:var(--ink)}
+
+section{padding-block:48px 8px;scroll-margin-top:56px}
+.eyebrow{font-size:13px;font-weight:700;letter-spacing:.06em;color:var(--war);margin-bottom:8px}
+.eyebrow.life{color:var(--life)} .eyebrow.grief{color:var(--grief)}
+h2{font-size:clamp(40px,9vw,58px)}
+.lede{color:var(--muted);margin-top:10px;max-width:62ch}
+.small{font-size:13.5px;color:var(--muted)}
+
+.hero{padding-top:28px}
+.hero h1{font-size:clamp(64px,17vw,124px);letter-spacing:-.01em}
+.hero h1 span{color:var(--war)}
+.hero .sub{font-size:19px;margin-top:12px;max-width:54ch}
+.ticker{margin-top:26px;background:var(--paper);border:1px solid var(--line);border-radius:4px;padding:18px 18px 16px;display:grid;gap:4px}
+.ticker .lbl{font-size:14px;color:var(--muted)}
+.ticker .val{font-family:var(--f-display);font-size:clamp(54px,14vw,84px);line-height:.95;color:var(--war);font-variant-numeric:tabular-nums}
+.ticker .rate{font-size:14px;color:var(--muted)}
+.measures{display:grid;gap:12px;margin-top:22px}
+.measure{display:grid;grid-template-columns:auto 1fr;gap:4px 14px;align-items:baseline}
+.measure .big{font-family:var(--f-display);font-size:44px;line-height:1;min-width:3.4ch;text-align:left;font-variant-numeric:tabular-nums}
+.measure .what{font-weight:700}
+.measure .bar{grid-column:1/-1;height:12px;background:var(--line);border-radius:2px;overflow:hidden}
+.measure .bar i{display:block;height:100%;background:var(--war)}
+.measure .why{grid-column:1/-1;font-size:14px;color:var(--muted)}
+
+/* human cost */
+.human{margin-top:22px;background:var(--grief-soft);border-radius:4px;padding:20px 18px;display:grid;gap:18px}
+.dots{display:flex;flex-wrap:wrap;gap:2px;direction:ltr}
+.dots i{width:5px;height:5px;border-radius:50%;background:var(--grief)}
+.dots i.civ{background:var(--muted);opacity:.7}
+.dotkey{display:flex;flex-wrap:wrap;gap:4px 18px;font-size:14px}
+.dotkey span::before{content:"";display:inline-block;width:9px;height:9px;border-radius:50%;margin-inline-end:6px;vertical-align:0;background:var(--grief)}
+.dotkey span.civ::before{background:var(--muted);opacity:.7}
+.hgrid{display:grid;grid-template-columns:repeat(auto-fill,minmax(200px,1fr));gap:16px 14px}
+.hstat{display:grid;gap:2px;align-content:start;min-width:0}
+.hstat b{font-family:var(--f-display);font-size:48px;line-height:1;color:var(--grief);font-variant-numeric:tabular-nums}
+.hstat span{font-weight:700;line-height:1.3}
+.hstat small{font-size:13px;color:var(--muted);line-height:1.4}
+.gaza{border-top:1px solid var(--line);padding-top:14px;display:grid;gap:6px}
+.gaza b{font-family:var(--f-display);font-size:42px;line-height:1;color:var(--grief)}
+
+/* what-if */
+.tabs{display:flex;gap:6px;flex-wrap:wrap;margin-top:22px}
+.tabs button{font:inherit;font-weight:700;font-size:15px;border:1px solid var(--line);background:var(--paper);color:var(--ink);border-radius:4px;padding:8px 12px;cursor:pointer;text-align:start;line-height:1.2}
+.tabs button small{display:block;font-weight:400;font-size:12.5px;color:var(--muted)}
+.tabs button[aria-selected="true"]{background:var(--ink);color:var(--paper);border-color:var(--ink)}
+.tabs button[aria-selected="true"] small{color:var(--paper);opacity:.75}
+.timeline{margin-top:14px;position:relative;height:46px}
+.timeline .rail{position:absolute;inset-inline:0;top:20px;height:6px;background:var(--line);border-radius:3px}
+.timeline .saved{position:absolute;top:20px;height:6px;background:var(--life);border-radius:3px}
+.timeline .mark{position:absolute;top:13px;width:2px;height:20px;background:var(--ink)}
+.timeline .lab{position:absolute;top:32px;font-size:11.5px;color:var(--muted);transform:translateX(50%);white-space:nowrap}
+.scard{margin-top:10px;background:var(--paper);border:1px solid var(--line);border-radius:4px;padding:18px;display:grid;gap:18px}
+.scard h3{font-size:36px}
+.scard .story{color:var(--muted)}
+.saves{display:grid;grid-template-columns:repeat(auto-fill,minmax(190px,1fr));gap:10px}
+.save{border-radius:4px;padding:12px 14px;display:grid;gap:3px;align-content:start;min-width:0}
+.save.m{background:var(--life-soft)} .save.h{background:var(--grief-soft)}
+.save b{font-family:var(--f-display);font-size:40px;line-height:1;font-variant-numeric:tabular-nums}
+.save.m b{color:var(--life)} .save.h b{color:var(--grief)}
+.save span{font-weight:700;line-height:1.3}
+.save small{font-size:12.5px;color:var(--muted);line-height:1.4}
+.sub-h{font-weight:800;font-size:15px;margin-bottom:6px}
+.blist{margin:0;padding-inline-start:18px;display:grid;gap:5px;font-size:15px}
+.other{border-inline-start:3px solid var(--warn);padding-inline-start:12px}
+.other .sub-h{color:var(--warn)}
+
+/* diplomacy */
+.dip{margin-top:20px;display:grid;gap:0;border-top:1px solid var(--line)}
+.dev{display:grid;grid-template-columns:5.5em 1fr;gap:4px 14px;padding-block:12px;border-bottom:1px solid var(--line)}
+.dev .d{font-variant-numeric:tabular-nums;color:var(--muted);font-size:14px;font-weight:700}
+.dev .t{min-width:0}
+.dev .t b{display:block;line-height:1.35}
+.dev .t small{display:block;color:var(--muted);font-size:13.5px;line-height:1.45;margin-top:2px}
+.dev .k{display:inline-block;font-size:11.5px;font-weight:800;padding:1px 7px;border-radius:3px;background:var(--war-soft);color:var(--war);margin-bottom:4px}
+.dev.up .k{background:var(--life-soft);color:var(--life)}
+.ratings{display:grid;gap:8px;margin-top:20px}
+.rt{display:grid;grid-template-columns:5.5em 1fr;gap:10px;align-items:center;font-size:15px}
+.rt .steps{display:flex;gap:4px;align-items:center;flex-wrap:wrap;font-weight:800;font-variant-numeric:tabular-nums}
+.rt .steps .arr{color:var(--war)}
+
+/* battle cards */
+.cards{display:grid;grid-template-columns:repeat(auto-fill,minmax(220px,1fr));gap:10px;margin-top:20px}
+.card{background:var(--paper);border:1px solid var(--line);border-radius:4px;padding:14px;display:grid;gap:6px;align-content:start;min-width:0}
+.card h4{margin:0;font-size:16px;line-height:1.3}
+.card p{font-size:14px;color:var(--muted);line-height:1.45}
+.card .cost{font-family:var(--f-display);font-size:34px;line-height:1;color:var(--war);font-variant-numeric:tabular-nums}
+.card .eq{font-size:13.5px;color:var(--life);font-weight:700;line-height:1.35}
+.minmax{font-size:12px;color:var(--muted)}
+
+/* receipt */
+.receipt{margin-top:18px;background:var(--paper);padding:20px 18px 26px;
+  --tooth:10px;
+  -webkit-mask:conic-gradient(from -45deg at bottom,#0000,#000 1deg 89deg,#0000 90deg) 50%/calc(2*var(--tooth)) 100%;
+          mask:conic-gradient(from -45deg at bottom,#0000,#000 1deg 89deg,#0000 90deg) 50%/calc(2*var(--tooth)) 100%;
+  padding-bottom:calc(26px + var(--tooth))}
+.receipt .head{text-align:center;border-bottom:2px dashed var(--line);padding-bottom:12px;margin-bottom:6px}
+.receipt .head h3{font-size:32px}
+.receipt .head p{font-size:13px;color:var(--muted)}
+.row{display:flex;align-items:baseline;gap:8px;padding-block:5px}
+.row .it{min-width:0;font-weight:600}
+.row .it small{display:block;color:var(--muted);font-size:12.5px;line-height:1.4;font-weight:400}
+.row .ldr{flex:1;border-bottom:2px dotted var(--line);transform:translateY(-5px);min-width:14px}
+.row .pr{font-weight:800;white-space:nowrap;font-variant-numeric:tabular-nums;text-align:left}
+.gname{font-size:13px;font-weight:800;letter-spacing:.05em;color:var(--war);margin-top:14px}
+details.full{margin-top:14px;background:var(--paper);border:1px solid var(--line);border-radius:4px;padding:12px 16px}
+details.full summary{cursor:pointer;font-weight:700}
+.tag{display:inline-block;font-size:11px;font-weight:800;padding:0 5px;border-radius:3px}
+.tag.ok{background:var(--life-soft);color:var(--life)} .tag.est{background:var(--warn-soft);color:var(--warn)} .tag.draft{background:var(--line);color:var(--muted)}
+
+/* converter */
+.sim{margin-top:20px;background:var(--paper);border:1px solid var(--line);border-radius:4px;padding:18px}
+.seg{display:flex;flex-wrap:wrap;gap:6px}
+.chip{font:inherit;font-size:14px;font-weight:600;border:1px solid var(--line);background:transparent;color:var(--ink);border-radius:999px;padding:6px 12px;cursor:pointer}
+.chip[aria-pressed="true"]{background:var(--ink);color:var(--paper);border-color:var(--ink)}
+.conv-amount{font-family:var(--f-display);font-size:clamp(44px,11vw,64px);color:var(--war);line-height:1;margin-top:12px;font-variant-numeric:tabular-nums}
+.eqs{display:grid;grid-template-columns:repeat(auto-fill,minmax(200px,1fr));gap:10px;margin-top:14px}
+.eqc{background:var(--life-soft);border-radius:4px;padding:12px 14px;display:grid;gap:4px;align-content:start;min-width:0}
+.eqc .n{font-family:var(--f-display);font-size:40px;line-height:1;color:var(--life);font-variant-numeric:tabular-nums}
+.eqc .t{font-weight:700;line-height:1.3}
+.eqc .s{font-size:12.5px;color:var(--muted);line-height:1.35}
+.pict{display:flex;flex-wrap:wrap;gap:2px;margin-top:4px}
+.pict i{width:7px;height:7px;background:var(--life);border-radius:1px;opacity:.85}
+
+/* future */
+.chart{margin-top:14px;display:grid;gap:10px}
+.cr{display:grid;grid-template-columns:5.2em 1fr 4.2em;gap:10px;align-items:center;font-size:15px}
+.cr .y{color:var(--muted);font-variant-numeric:tabular-nums}
+.cr .track{height:22px;background:var(--line);border-radius:2px;position:relative;overflow:hidden}
+.cr .track i{position:absolute;inset-block:0;inset-inline-start:0;background:var(--ink)}
+.cr .track i.hot{background:var(--war)}
+.cr .v{font-weight:800;font-variant-numeric:tabular-nums}
+.ctitle{font-weight:800;margin-top:26px}
+.ctitle small{display:block;font-weight:400;color:var(--muted);font-size:13px}
+.pair{display:grid;grid-template-columns:1fr 1fr;gap:10px;margin-top:18px}
+.pair>div{padding:14px;border-radius:4px;min-width:0}
+.pair .a{background:var(--war-soft)} .pair .b{background:var(--life-soft)}
+.pair .k{font-family:var(--f-display);font-size:40px;line-height:1}
+.pair .a .k{color:var(--war)} .pair .b .k{color:var(--life)}
+.pair p{font-size:14px;line-height:1.35;margin-top:4px}
+.callout{margin-top:14px;font-size:16px;font-weight:600}
+
+.sources{font-size:13.5px;color:var(--muted);margin-top:14px}
+.sources ol{margin:0;padding-inline-start:24px;display:grid;gap:5px}
+.sources a{color:var(--ink)}
+.sources li:target{background:var(--warn-soft)}
+.method{font-size:14px;color:var(--muted);margin-top:12px;display:grid;gap:8px;max-width:64ch}
+footer{margin-top:30px;font-size:13px;color:var(--muted)}
+
+@media (max-width:460px){.pair{grid-template-columns:1fr}.measure .big{font-size:38px}.dots i{width:4px;height:4px}}
+@media (prefers-reduced-motion:reduce){*{transition:none!important;animation:none!important}}
+</style>
+
+<style>body{margin:0}[hidden]{display:none!important}</style></head><body>
+<div class="wrap" dir="rtl" lang="he">
+
+<nav aria-label="האתר" style="display:flex;gap:4px 20px;flex-wrap:wrap;align-items:center;padding-block:8px;border-bottom:1px solid var(--line);font-weight:600"><a href="../" style="font:700 28px/1 var(--f-display);text-decoration:none;margin-inline-end:auto;min-height:44px;display:flex;align-items:center">על חשבון העתיד</a><a href="../points/" style="min-height:44px;display:flex;align-items:center">הפסד בנקודות</a></nav>
+<header class="hero">
+  <div class="eyebrow">אוקטובר 2023 – דצמבר 2026 · חרבות ברזל · עם כלביא · שאגת הארי</div>
+  <h1>מחיר <span>המלחמה</span></h1>
+  <p class="sub">מה עלתה לנו המלחמה בחיים, בכסף ובמעמד של ישראל בעולם. ומה היה קורה אילו נחתמה עסקה מוקדם יותר.</p>
+  <div class="ticker">
+    <div class="lbl">מאז שפתחת את העמוד, בקצב ההוצאה הממוצע של המלחמה:</div>
+    <div class="val" id="tick">0 ₪</div>
+    <div class="rate" id="tickRate"></div>
+  </div>
+  <div class="measures" id="measures"></div>
+</header>
+
+<nav class="toc" aria-label="ניווט בעמוד">
+  <a href="#human">המחיר האנושי</a>
+  <a href="#whatif">מה אם?</a>
+  <a href="#diplomacy">המחיר המדיני</a>
+  <a href="#battle">כמה עולה קרב</a>
+  <a href="#instead">מה היינו קונים</a>
+  <a href="#future">לדורות הבאים</a>
+  <a href="#sources">מקורות</a>
+</nav>
+
+<!-- HUMAN -->
+<section id="human">
+  <div class="eyebrow grief">01 · המחיר האנושי</div>
+  <h2>מחיר השכול</h2>
+  <p class="lede">לפני כל חשבון כספי: מאחורי כל נקודה כאן יש משפחה שהחיים שלה השתנו לתמיד.</p>
+  <div class="human">
+    <div>
+      <div class="dots" id="dots" aria-label="2,074 נקודות, נקודה לכל הרוג"></div>
+      <div class="dotkey" style="margin-top:10px"><span>1,053 אנשי כוחות הביטחון</span><span class="civ">1,021 אזרחים וזרים</span></div>
+    </div>
+    <div class="hgrid" id="hgrid"></div>
+    <div class="gaza">
+      <b>75,000</b>
+      <span><strong>הרוגים ברצועת עזה</strong>, לפי משרד הבריאות בעזה שבשליטת חמאס. נכון ל-28 בדצמבר 2026. הנתון לא מבחין בין לוחמים לאזרחים. בינואר 2026 דווח שצה"ל מקבל את ההערכה של המשרד, אז כ-71 אלף הרוגים. יותר מ-1,800 נהרגו אחרי הפסקת האש של אוקטובר 2025.<sup id="gzref"></sup></span>
+    </div>
+  </div>
+</section>
+
+<!-- WHAT IF -->
+<section id="whatif">
+  <div class="eyebrow life">02 · מה אם?</div>
+  <h2>אילו העסקה הייתה נחתמת קודם</h2>
+  <p class="lede">שלוש נקודות אמיתיות שבהן הייתה על השולחן הפסקת אש עם שחרור חטופים, ושני מבצעים מול איראן שישראל בחרה לצאת אליהם. בכל אחד מהם בדקנו מה היה נחסך: כמה חיילים ואזרחים נפלו, כמה זה עלה, ומה השתנה. העלות מוצגת כטווח, מהערכה זהירה להערכה מלאה.</p>
+  <div class="tabs" role="tablist" id="tabs"></div>
+  <div class="timeline" id="tl" aria-hidden="true"></div>
+  <div class="scard" role="tabpanel" id="scard"></div>
+  <p class="small" style="margin-top:12px">מספרי הנופלים הם עובדה. השאלות אם עסקה מוקדמת הייתה אפשרית באמת, ומה היה קורה אילו ישראל לא הייתה תוקפת באיראן, שנויות במחלוקת. העמוד מציג את שני הצדדים.</p>
+</section>
+
+<!-- DIPLOMACY -->
+<section id="diplomacy">
+  <div class="eyebrow">03 · המחיר המדיני</div>
+  <h2>איך העולם הגיב</h2>
+  <p class="lede">חלק מהצעדים נגד ישראל נקשרו במפורש, על ידי מי שנקט בהם, להמשך הלחימה בעזה. חלקם בוטלו או התרככו אחרי הפסקת האש.</p>
+  <div class="dip" id="dip"></div>
+  <div class="ctitle">דירוג האשראי של ישראל<small>כל ירידה בדירוג מייקרת את ההלוואות של המדינה, ובהמשך גם של העסקים</small></div>
+  <div class="ratings" id="ratings"></div>
+</section>
+
+<!-- BATTLE -->
+<section id="battle">
+  <div class="eyebrow">04 · המחירון</div>
+  <h2>כמה עולה קרב</h2>
+  <p class="lede">תרחישים מוכרים מהמלחמה, מתומחרים לפי מחירים גלויים. לכל תרחיש הערכת מינימום ומקסימום, כי המחירים המדויקים מסווגים.</p>
+  <div class="cards" id="cards"></div>
+
+  <div class="receipt" aria-label="מחירון בקצרה">
+    <div class="head"><h3>המחירון בקצרה</h3><p>מחירים משוערים בשקלים</p></div>
+    <div id="short"></div>
+  </div>
+  <details class="full">
+    <summary>המחירון המלא, עם מקור לכל מחיר</summary>
+    <p class="small" style="margin-top:8px"><span class="tag ok">מקור</span> מפרסום גלוי · <span class="tag est">אומדן</span> חישוב שלנו · <span class="tag draft">טיוטה</span> לא מצאנו מקור</p>
+    <div id="full"></div>
+  </details>
+</section>
+
+<!-- CONVERTER -->
+<section id="instead">
+  <div class="eyebrow life">05 · מה אנחנו מפסידים</div>
+  <h2>מה היינו קונים במקום</h2>
+  <p class="lede">בחרו סכום וראו למה הוא שווה בחיים האזרחיים.</p>
+  <div class="sim">
+    <div class="seg" id="presets" role="group" aria-label="בחירת סכום"></div>
+    <div class="conv-amount" id="convAmt"></div>
+    <div class="small" id="convNote" style="margin-top:4px"></div>
+    <div class="eqs" id="eqs"></div>
+  </div>
+  <div class="pair">
+    <div class="a"><div class="k" id="perPerson"></div><p>החלק של כל אזרח בעלות של 405 מיליארד ₪, כולל תינוקות</p></div>
+    <div class="a"><div class="k" id="perFamily"></div><p>החלק של משפחה בת 4 נפשות</p></div>
+  </div>
+</section>
+
+<!-- FUTURE -->
+<section id="future">
+  <div class="eyebrow">06 · לטווח הארוך</div>
+  <h2>החשבון לדורות הבאים</h2>
+  <p class="lede">המלחמה ממומנת בעיקר בהלוואות. את הריבית נשלם שנים אחרי שהלחימה תיגמר, והיא באה על חשבון חינוך, בריאות ותשתיות.</p>
+  <div class="ctitle">הוצאות הביטחון<small>אחוז מהתוצר. 2027: חישוב של כלכליסט לתקציב של 230 מיליארד ₪, שעדיין לא אושר</small></div>
+  <div class="chart" id="chDef"></div>
+  <div class="ctitle">החוב הממשלתי<small>יחס חוב–תוצר. בהגדרה שבנק ישראל ממליץ עליה, 2026 תסתיים ב-70%</small></div>
+  <div class="chart" id="chDebt"></div>
+  <div class="pair">
+    <div class="a"><div class="k">63.05</div><p>מיליארד ₪ ריבית על החוב ב-2026</p></div>
+    <div class="b"><div class="k">63.74</div><p>מיליארד ₪, כל תקציב משרד הבריאות ב-2026</p></div>
+  </div>
+  <p class="callout">ב-2026 המדינה משלמת בריבית בערך את כל מה שהיא מוציאה על בריאות.</p>
+  <div class="pair">
+    <div class="a"><div class="k" id="intYear"></div><p>ריבית בכל שנה על תוספת חוב של כ-160 מיליארד ₪ מהמלחמה, בריבית של 4%–5%</p></div>
+    <div class="a"><div class="k" id="intGen"></div><p>לאורך 25 שנה, דור אחד. ילד שנולד ב-2023 יהיה אז בן 28.</p></div>
+  </div>
+  <div class="pair">
+    <div class="a"><div class="k">177 מיליארד ₪</div><p>תוצר שאבד למשק עד סוף 2025, לפי בנק ישראל. זה 8.6% תוצר.</p></div>
+    <div class="a"><div class="k">10 מיליארד ₪</div><p>תקציב הטיפול והשיקום של פצועי צה"ל וכוחות הביטחון, אחרי עלייה של 88%.</p></div>
+  </div>
+</section>
+
+<!-- SOURCES -->
+<section id="sources">
+  <div class="eyebrow">07 · מקורות ושיטה</div>
+  <h2>מאיפה המספרים</h2>
+  <div class="method">
+    <p><b>שלוש דרכים למדוד.</b> 231 מיליארד ₪ הם ההוצאה הישירה שספר החשב הכללי במשרד האוצר, והספירה נעצרה בסוף 2025. 405 מיליארד ₪ הם הערכת בנק ישראל עד אפריל 2026: 294 לביטחון, 39 לקרן הפיצויים, 58 להוצאות אזרחיות ו-14 לריבית. כ-700 מיליארד ₪ הם אומדן "זמן ישראל" שכולל גם סיוע אמריקאי ותוצר שאבד.</p>
+    <p><b>תרחישי "מה אם".</b> מספרי החללים הם ההפרש בין נתוני צה"ל על התמרון בעזה בנקודת ההחלטה לבין הנתון באוקטובר 2025 (470). העלות נגזרת מעלות המלחמה ב-2024 (כ-96 מיליארד ₪ נטו, לפי החשב הכללי) וב-2025 (כ-91 מיליארד ₪, לפי משרד האוצר), בלי מלחמות איראן. ההערכה הזהירה מניחה שחלק מההוצאה היה נשאר גם בלי לחימה בעזה: כוחות בצפון, מילואים בגבולות ופיצויים. ההערכה המלאה מניחה שגם החזית בלבנון הייתה נרגעת, כפי שחיזבאללה קשר את האש שלו ללחימה בעזה. זה הנחה, לא ודאות.</p>
+    <p><b>בני משפחה שכולים בתרחישים</b> מחושבים לפי היחס הממוצע במלחמה: כ-7,150 בני משפחה שכולים חדשים ל-1,318 חללי מערכות ישראל, כ-5 לכל חלל. בגרסה קודמת של העמוד היחס חושב מול חללי צה"ל בלבד (כ-7 לכל חלל), והאומדנים היו גבוהים מדי.</p><p><b>כמה חללים?</b> צה"ל מפרסם 973 חללים. משרד הביטחון מונה 1,318 חללי מערכות ישראל, כולל משטרה, שב"כ ונכים שנפטרו. מרכז המידע הממשלתי מונה 2,074 הרוגים בסך הכול: 1,053 אנשי כוחות ביטחון, 936 אזרחים ו-85 זרים.</p>
+    <p><b>המבצעים מול איראן.</b> התרחיש "לא יוצאים" מציג את מה שעלו המבצעים בפועל: נופלים, פצועים, מפונים ועלות ישירה. הוא לא מתמחר את הסיכון שבאי-יציאה, כי אין דרך לדעת אותו. את הטענות בעד ונגד מציגים בנפרד, לפי מקורות.</p>
+    <p><b>הרוגים בעזה</b> לפי משרד הבריאות בעזה שבשליטת חמאס. ישראל חולקת על חלק מהנתונים ועל היחס בין לוחמים לאזרחים.</p>
+    <p><b>מחירי חימושים</b> הם ברובם מחירי רכש של צבא ארה"ב ואירופה. מחירי צה"ל יכולים להיות שונים.</p>
+  </div>
+  <div class="sources"><ol id="srcList"></ol></div>
+  <footer>הנתונים המרכזיים עודכנו ב-29 בדצמבר 2026. מחירי החימושים לא נבדקו מחדש מאז אוקטובר 2026, והם מומרים לפי 3.3 ₪ לדולר. ההערכות משתנות ככל שמתפרסמים נתונים חדשים.</footer>
+</section>
+
+</div>
+
+<script>
+(function(){
+  const USD=3.3, GBP=4.0, POP=10.1e6, TOTAL=405e9;
+  const START=Date.UTC(2023,9,7), END=Date.UTC(2026,3,30), ACT_END=Date.UTC(2025,9,10);
+  const PER_SEC=TOTAL/((END-START)/1000);
+  const $=id=>document.getElementById(id);
+  const nf=new Intl.NumberFormat('he-IL');
+
+  /* ---------- sources ---------- */
+  const SRC=[
+    ['boi','גלובס (אוקטובר 2026): בנק ישראל, 405 מיליארד ₪ עד אפריל 2026; החשב הכללי, 231 מיליארד ₪ עד סוף 2025','https://www.globes.co.il/news/article.aspx?did=1001558609'],
+    ['biz230','ביזפורטל: 230 מיליארד ₪, תקציב הביטחון וקרן הפיצויים','https://www.bizportal.co.il/additives/408/war-cost-family.html'],
+    ['toi','Hurriyet/Anadolu על דו"ח זמן ישראל: 205 מיליארד $','https://www.hurriyetdailynews.com/cost-of-israels-wars-since-oct-7-nears-205-billion-report-223670'],
+    ['bhol','צה"ל: חללי ופצועי צה"ל במלחמה, 973 חללים (דצמבר 2026)','https://www.idf.il/%D7%90%D7%AA%D7%A8%D7%99-%D7%99%D7%97%D7%99%D7%93%D7%95%D7%AA/%D7%99%D7%95%D7%9E%D7%9F-%D7%94%D7%9E%D7%9C%D7%97%D7%9E%D7%94/%D7%97%D7%9C%D7%9C%D7%99-%D7%95%D7%A4%D7%A6%D7%95%D7%A2%D7%99-%D7%A6%D7%94-%D7%9C-%D7%91%D7%9E%D7%9C%D7%97%D7%9E%D7%94/'],
+    ['nii','מרכז המידע הממשלתי: שלוש שנים למלחמה, ריכוז נתונים (דצמבר 2026)','https://www.gov.il/BlobFolder/reports/merkaz2026/he/%D7%A9%D7%9C%D7%95%D7%A9%20%D7%A9%D7%A0%D7%99%D7%9D%20%D7%9C%D7%9E%D7%9C%D7%97%D7%9E%D7%94%20-%20%D7%A8%D7%99%D7%9B%D7%95%D7%96%20%D7%A0%D7%AA%D7%95%D7%A0%D7%99%20%D7%9E%D7%99%D7%93%D7%A2%20%D7%95%D7%99%D7%93%D7%A2%20-%20%D7%93%D7%A6%D7%9E%D7%91%D7%A8%202026.pdf'],
+    ['srugMem','מעריב (אוקטובר 2026): 1,318 חללי מערכות ישראל, יותר מ-7,150 בני משפחה שכולים','https://www.maariv.co.il/news/military/article-1373210'],
+    ['rehab','ערוץ 13 (נובמבר 2026): נתוני אגף השיקום','https://13tv.co.il/item/news/politics/security/irex9-905479263/'],
+    ['nyt','ישראל היום על תחקיר ניו יורק טיימס: 41 חטופים נהרגו בשבי','https://www.israelhayom.co.il/news/defense/article/17500198'],
+    ['hostWiki','ויקיפדיה: משבר החטופים, מספרי החטופים והשחרורים','https://en.wikipedia.org/wiki/Gaza_war_hostage_crisis'],
+    ['jta','JTA (מאי 2025): 24 חטופים נחשבו חיים כשהפסקת האש קרסה במרץ','https://www.jta.org/2025/05/06/politics/trump-says-only-21-hostages-remain-alive-in-gaza-3-have-died'],
+    ['tl25','ויקיפדיה: ציר הזמן מאוקטובר 2025, 67,194 הרוגים בעזה, כ-70 אלף בהמשך','https://en.wikipedia.org/wiki/Timeline_of_the_Gaza_war_(3_October_2025_%E2%80%93_present)'],
+    ['tlJan','ויקיפדיה: ציר הזמן ינואר–מרץ 2025, 46,913 הרוגים בעזה','https://en.wikipedia.org/wiki/Timeline_of_the_Gaza_war_(19_January_2025_%E2%80%93_17_March_2025)'],
+    ['mor','Morung Express (20.11.2023): 65 חללים בתמרון, 387 מאז 7 באוקטובר','https://mail.morungexpress.com/65-israeli-soldiers-killed-in-gaza-since-launch-of-ground-offensive'],
+    ['shj','Sharjah24 (15.6.2024): 306 חללים בתמרון בעזה','https://sharjah24.ae/en/Articles/2024/06/15/Eight-Israeli-soldiers-killed-in-operational-activity-in-SGaza'],
+    ['toi402','Times of Israel (11.1.2025): 402 חללים בתמרון בעזה','https://www.timesofisrael.com/idf-announces-4-soldiers-killed-6-wounded-during-fighting-in-northern-gaza/amp/'],
+    ['jns470','JNS (אוקטובר 2025): 470 חללים בתמרון, 920 בכל החזיתות','https://www.clevelandjewishnews.com/jns/idf-marks-two-years-since-start-of-ground-operation-in-gaza/article_61024772-d721-55d2-b2ea-091c59e156d0.html'],
+    ['ag','כלכליסט (מאי 2025): עלות המלחמה עד סוף 2024 לפי החשב הכללי','https://www.calcalist.co.il/local_news/article/b1eejdqgll'],
+    ['ice91','ice: כ-91 מיליארד ₪ הוצאו על המלחמה ב-2025','https://www.ice.co.il/finance/news/article/1101097'],
+    ['gazaCity','כיכר השבת (ספטמבר 2025): כיבוש העיר עזה, 20–25 מיליארד ₪ ו-60 אלף מילואימניקים','https://www.kikar.co.il/security-news/idf-gaza-operation-cost'],
+    ['globe24','Boston Globe (אוגוסט 2024): נקודות המחלוקת במשא ומתן','https://www.bostonglobe.com/2024/08/14/world/new-round-gaza-cease-fire-talks-is-starting-why-is-deal-so-elusive'],
+    ['elcid','El Cid (אפריל 2025): למה קרסה הפסקת האש במרץ 2025','https://elcidonline.com/world-news/2025/04/07/we-want-to-live-why-the-israel-hamas-ceasefire-collapsed-and-what-happens-now/'],
+    ['nasr','Kathmandu Post: שנה לחיסול נסראללה (27.9.2024)','https://kathmandupost.com/world/2025/09/27/hezbollah-marks-one-year-since-israel-killed-then-chief-nasrallah'],
+    ['icc','VOA: בית הדין הבינלאומי בהאג הוציא צווי מעצר (21.11.2024)','https://www.globalsecurity.org/military/library/news/2024/11/mil-241121-voa01.htm'],
+    ['icj','ויקיפדיה: תביעת דרום אפריקה נגד ישראל בבית הדין הבינלאומי לצדק','https://en.wikipedia.org/wiki/South_Africa_v._Israel_(Genocide_Convention)'],
+    ['recog','Al Jazeera (21.9.2025): בריטניה, קנדה, אוסטרליה ופורטוגל מכירות במדינה פלסטינית','https://www.aljazeera.com/news/2025/9/21/canada-australia-join-uk-in-recognising-palestinian-statehood'],
+    ['horizon','Times Higher Education (יולי 2025): הצעה להשעיה חלקית מ"הורייזן אירופה"','https://www.timeshighereducation.com/news/eu-proposes-partially-suspending-israel-horizon-europe'],
+    ['germany','The Local (נובמבר 2025): גרמניה מסירה את מגבלות הנשק','https://www.thelocal.de/20251117/germany-to-lift-curbs-on-arms-exports-to-israel'],
+    ['pew','Pew Research (אפריל 2025): 53% מהאמריקאים עם עמדה שלילית כלפי ישראל','https://www.pewresearch.org/short-reads/2025/04/08/how-americans-view-israel-and-the-israel-hamas-war-at-the-start-of-trumps-second-term/'],
+    ['euro','Jewish News (דצמבר 2025): חרם על האירוויזיון 2026','https://www.jewishnews.co.uk/israel-will-participate-in-eurovision-2026-netherlands-spain-and-ireland-to-boycott/'],
+    ['ratings','דירוג האשראי של ישראל, מצב דצמבר 2026','https://www.israel-bursa.co.il/guides/israel-credit-rating/'],
+    ['ctech','Calcalist: יום לחימה מול איראן 1.5–1.7 מיליארד ₪','https://www.calcalistech.com/ctechnews/article/b1ecvay5we'],
+    ['walla1oct','וואלה (אוקטובר 2024): 181 טילים, יירוט בכ-450 מיליון $','https://www.walla.co.il/news/military/3695693'],
+    ['srugim','סרוגים: 10,000 מילואימניקים לשנה = 3.5 מיליארד ₪; יעד 40 אלף ב-2026','https://www.srugim.co.il/1296510'],
+    ['calcInt','כלכליסט (2026): קלע דוד כמיליון ₪, חץ 3 מעט יותר מ-2 מיליון ₪','https://www.calcalist.co.il/local_news/article/bk9rjppcwx'],
+    ['wallaInt','וואלה (2026): טמיר 50–100 אלף $, קלע דוד וברק מתחת למיליון $','https://finance.walla.co.il/item/3823744'],
+    ['maarivInt','מעריב (הערכה ותיקה): חץ 3 כ-3 מיליון $','https://www.maariv.co.il/journalists/Article-699268'],
+    ['beam','ביזפורטל: אור איתן, יירוט בשקלים בודדים','https://www.bizportal.co.il/globalmarkets/news/article/20041335'],
+    ['makor','מקור ראשון: שעת טיסה F-35 ו-F-15 כ-35 אלף $, F-16 כ-21 אלף $','https://www.makorrishon.co.il/nrg/online/1/ART2/887/289.html'],
+    ['makoUS','mako (2019) לפי משרד ההגנה האמריקאי: תעריפי שעת טיסה','https://www.mako.co.il/pzm-magazine/Article-539cf2ff2d3b961006.htm'],
+    ['twzMun','The War Zone: מחירי חימושים בתקציב הפנטגון','https://www.twz.com/32277/here-is-what-each-of-the-pentagons-air-launched-missiles-and-bombs-actually-cost'],
+    ['d1','Defense One (2023): פגז 155 מ"מ','https://www.defenseone.com/business/2023/11/race-make-artillery-shells-us-eu-see-different-results/392288/'],
+    ['spike','ויקיפדיה: מחירי טילי ספייק','https://en.wikipedia.org/wiki/Spike_(missile)'],
+    ['wion','WION (2025): שעת טיסה של מסוקים צבאיים','https://www.wionews.com/photos/how-much-it-costs-to-fly-a-military-helicopter-per-hour-1766761738168'],
+    ['saar6','ויקיפדיה: סער 6','https://en.wikipedia.org/wiki/Sa%27ar_6-class_corvette'],
+    ['t45','UK Defence Journal: יום פעילות של משחתת Type 45','https://ukdefencejournal.org.uk/how-much-does-it-cost-to-operate-a-type-45-destroyer'],
+    ['interest','ביזפורטל: ריבית 63.05 מול בריאות 63.74 מיליארד ₪','https://www.bizportal.co.il/guides/news/article/20041286'],
+    ['idi','המכון הישראלי לדמוקרטיה (פלוג): יחס חוב–תוצר','https://www.idi.org.il/media/31028/a1-prof-karnit-flug.pdf'],
+    ['jdn','המכון הישראלי לדמוקרטיה (דצמבר 2026): חוב–תוצר 60.5%, 67.8%, 68%','https://www.idi.org.il/articles/67855'],
+    ['teacher','ביזפורטל: שכר מורה אפקטיבי','https://www.bizportal.co.il/career/news/article/20040859'],
+    ['flat','מרכז הנדל"ן: מחיר דירה ממוצע 2.33 מיליון ₪','https://www.nadlancenter.co.il/article/14515'],
+    ['budget','וואלה: תקציב 2026, חינוך 97 ובריאות 63 מיליארד ₪','https://news.walla.co.il/item/3827214'],
+    ['soroka','מעריב: מגדל אשפוז חדש בסורוקה, מעל מיליארד ₪','https://www.maariv.co.il/news/health/article-1247539'],
+    ['gaza75','Washington Post (29.12.2026): 75,000 הרוגים בעזה לפי משרד הבריאות','https://www.washingtonpost.com/world/2026/12/29/gaza-death-toll-passes-75000-health-ministry-says/'],
+    ['idf71','The Daily Beast/Yahoo על הארץ (ינואר 2026): צה"ל מקבל את הערכת ההרוגים','https://www.yahoo.com/news/articles/idf-accepts-gaza-health-ministry-015338372.html'],
+    ['marker','TheMarker (ינואר 2026): היועץ הכספי לרמטכ"ל, עם כלביא עלה 20 מיליארד ₪','https://www.themarker.com/allnews/2026-01-27/ty-article/0000019c-0099-d39f-a5be-3bbd8cad0000'],
+    ['simple26','ויקיפדיה (דצמבר 2026): 53 חיילים ו-31 אזרחים ישראלים במלחמת איראן 2026','https://simple.wikipedia.org/wiki/2026_Iran_war'],
+    ['leb','Siasat (דצמבר 2026): 4,393 הרוגים בלבנון','https://www.siasat.com/middle-east-in-2026-wars-spread-ceasefires-falter-and-crises-deepen-3607739/'],
+    ['milsp','MilitarySpend (דצמבר 2026): נפגעי מלחמת איראן','https://militaryspend.org/iran-war-casualties'],
+    ['eu26','J Street (יוני 2026): יחסי האיחוד האירופי וישראל','https://jstreet.org/resources/status-eu-israel-relations-sanctions-association-agreement-and-israels-growing-isolation'],
+    ['reset','Euronews (15.12.2026): האיחוד בוחן מחדש את ההצעה על הורייזן','https://www.euronews.com/2026/12/15/eu-reviews-plan-to-suspend-israeli-start-ups-from-research-programme-as-reset-takes-first-'],
+    ['b27','כלכליסט (דצמבר 2026): ביטחון ב-2027, תרחיש של 230 מיליארד ₪ ו-9.4% תוצר','https://www.calcalist.co.il/local_news/article/hyodv1sgml'],
+    ['wiki12','ויקיפדיה: מלחמת 12 הימים, יוני 2025','https://en.wikipedia.org/wiki/Iran%E2%80%93Israel_war'],
+    ['kelaviClaims','וואלה (17.6.2025): 18,766 תביעות נזק לקרן הפיצויים','https://finance.walla.co.il/item/3758219'],
+    ['wiki26','Wikiwand: נפגעי מלחמת איראן 2026','https://www.wikiwand.com/en/Casualties_of_the_2026_Iran_war'],
+    ['inss26','המכון למחקרי ביטחון לאומי (מאי 2026): שאגת הארי, סיכום ראשוני','https://www.inss.org.il/he/publication/roaring-lion-first-summary/'],
+    ['kipa','כיפה: הערכת האוצר לשאגת הארי, 35 מיליארד ₪','https://www.kipa.co.il/חדשות/1222543-0/'],
+    ['calc47','כלכליסט: 47 מיליארד ₪ בשבוע השישי של שאגת הארי','https://www.calcalist.co.il/local_news/article/rk00kdflh11l'],
+    ['globes','Globes: השבתת המשק עולה 9.5 מיליארד ₪ לשבוע','https://en.globes.co.il/en/article-1001537625'],
+    ['boiIran','Investing.com (יולי 2025): בנק ישראל מעריך את עלות המלחמה מול איראן בכ-1% תוצר','https://il.investing.com/analysis/article-200444598'],
+  ];
+  const SI={}; SRC.forEach((s,i)=>SI[s[0]]=i+1);
+  $('srcList').innerHTML=SRC.map((s,i)=>`<li id="src-${i+1}"><a href="${s[2]}" target="_blank" rel="noopener">${s[1]}</a></li>`).join('');
+  const R=(...ids)=>'<sup>'+ids.map(id=>`<a href="#src-${SI[id]}">[${SI[id]}]</a>`).join('')+'</sup>';
+
+  /* ---------- formatting ---------- */
+  function scale(n){return n>=1e9?[1e9,' מיליארד ₪']:n>=1e6?[1e6,' מיליון ₪']:n>=1e4?[1e3,' אלף ₪']:[1,' ₪'];}
+  function fx(x){return x>=100?nf.format(Math.round(x)):x>=10?(Math.round(x*10)/10).toLocaleString('he-IL'):(Math.round(x*100)/100).toLocaleString('he-IL');}
+  function money(n){const [d,u]=scale(n);return fx(n/d)+u;}
+  function range(lo,hi){if(hi/lo<1.04)return money((lo+hi)/2);const [d,u]=scale(hi);return fx(lo/d)+'–'+fx(hi/d)+u;}
+  function count(x){return x>=10?nf.format(Math.round(x)):(Math.round(x*10)/10).toLocaleString('he-IL');}
+
+  /* ---------- hero ---------- */
+  const t0=performance.now();
+  $('tickRate').textContent='כ-'+nf.format(Math.round(PER_SEC))+' ₪ בשנייה · כ-'+nf.format(Math.round(PER_SEC*86400/1e6))+' מיליון ₪ ביום';
+  (function tick(){$('tick').textContent=nf.format(Math.round((performance.now()-t0)/1000*PER_SEC))+' ₪';requestAnimationFrame(tick);})();
+  const M=[
+    {v:231,what:'מיליארד ₪ · ההוצאה הישירה',why:'החשב הכללי במשרד האוצר, עד סוף 2025. לא כולל את שאגת הארי.'},
+    {v:405,what:'מיליארד ₪ · העלות לפי בנק ישראל',why:'עד אפריל 2026, יותר מ-17% תוצר. כולל שאגת הארי וריבית.'},
+    {v:700,what:'מיליארד ₪ · המחיר הכלכלי המלא',why:'זמן ישראל: הוצאות ממשלה, סיוע אמריקאי ותוצר שאבד.'}
+  ];
+  $('measures').innerHTML=M.map(m=>`<div class="measure"><span class="big">${m.v}</span><span class="what">${m.what}</span><span class="bar"><i style="width:${m.v/7}%"></i></span><span class="why">${m.why}</span></div>`).join('');
+
+  /* ---------- human ---------- */
+  $('dots').innerHTML='<i></i>'.repeat(1053)+'<i class="civ"></i>'.repeat(1021);
+  const H=[
+    {b:'973',t:'חללי צה"ל',s:'בכל החזיתות, לפי צה"ל, דצמבר 2026'+R('bhol')},
+    {b:'936',t:'אזרחים ישראלים שנהרגו',s:'ועוד 85 זרים. לפי מרכז המידע הממשלתי, נובמבר 2026'+R('nii')},
+    {b:'7,150+',t:'בני משפחה שכולים חדשים',s:'2,143 הורים, 355 אלמנות, 880 יתומים ו-3,772 אחים ואחיות.'+R('srugMem')},
+    {b:'41',t:'חטופים שנהרגו בשבי',s:'מתוך 251 שנחטפו. חלקם כבר בימים הראשונים, רבים אחרי קריסת ההפוגה הראשונה.'+R('nyt')},
+    {b:'31,000',t:'פצועים חדשים באגף השיקום',s:'63% מהם מתמודדים עם פגיעה נפשית. נכון ל-22 בנובמבר 2026.'+R('nii')},
+    {b:'1,216',t:'ילדים שהתייתמו',s:'699 מהם איבדו הורה ששירת בכוחות הביטחון.'+R('nii')},
+  ];
+  $('hgrid').innerHTML=H.map(h=>`<div class="hstat"><b>${h.b}</b><span>${h.t}</span><small>${h.s}</small></div>`).join('');
+  $('gzref').outerHTML=R('gaza75','idf71');
+
+  /* ---------- what if ---------- */
+  const PERFAM=7150/1318;
+  const SC=[
+    {id:'nov23', tab:'נובמבר 2023', sub:'ההפוגה הראשונה', d:Date.UTC(2023,11,1),
+     title:'ההפוגה של נובמבר 2023 הופכת לסוף המלחמה',
+     story:'בהפוגה של נובמבר 2023 שוחררו 105 חטופים בתמורה לאסירים.'+R('hostWiki')+' אחרי שבוע ההפוגה קרסה וכל צד האשים את האחר. מה היה קורה אילו הייתה נמשכת?',
+     months:'22', money:[100e9,170e9], soldiers:400, soldiersS:'בתמרון בעזה: כ-70 בסוף נובמבר 2023, 470 באוקטובר 2025. בכל החזיתות: מ-387 ל-920.'+R('mor','jns470'),
+     hostages:'רבים מ-41', hostagesS:'לפי תחקיר ניו יורק טיימס, רבים מ-41 החטופים שנהרגו בשבי מתו אחרי קריסת ההפוגה.'+R('nyt'),
+     gaza:'כ-52,000', gazaS:'כ-15,000 בסוף נובמבר 2023, 67,194 באוקטובר 2025, לפי משרד הבריאות בעזה.'+R('tl25'),
+     after:['8 חטופים חולצו בחיים בפעולות צבאיות'+R('hostWiki'),'יחיא סינוואר חוסל באוקטובר 2024'+R('nyt'),'חסן נסראללה חוסל בספטמבר 2024 וחיזבאללה נחלש'+R('nasr'),'בעסקאות של 2025 שוחררו עוד 33 חטופים ישראלים, ובאוקטובר 2025 כל 20 החטופים החיים'+R('hostWiki')],
+     other:'מצדדי המשך הלחימה טוענים שהלחץ הצבאי הוא שהביא את העסקאות הבאות ואת ההישגים האלה, ושסיום ב-2023 היה משאיר את חמאס חזק ואת סינוואר בחיים. המבקרים טוענים שאפשר היה להגיע לעסקה דומה מוקדם יותר, ושחלק מהחטופים היו חוזרים בחיים.'},
+    {id:'may24', tab:'מאי 2024', sub:'מתווה ביידן', d:Date.UTC(2024,5,15),
+     title:'מתווה ביידן מתקבל ביוני 2024',
+     story:'ב-31 במאי 2024 הציג נשיא ארה"ב מתווה לעסקה בשלבים. המשא ומתן נתקע: ישראל דרשה להישאר בציר פילדלפי ולקבל זכות וטו על שמות האסירים, וחמאס דרש ערבות שהמלחמה לא תתחדש אחרי השלב הראשון. מבקרים בישראל טענו שראש הממשלה מושך זמן בגלל איומי שותפיו לקואליציה.'+R('globe24'),
+     months:'16', money:[60e9,120e9], soldiers:180, soldiersS:'בתמרון בעזה: כ-290 בסוף מאי 2024 (306 ב-15 ביוני), 470 באוקטובר 2025.'+R('shj','jns470'),
+     hostages:'לפחות 6', hostagesS:'שישה חטופים, ביניהם הירש גולדברג-פולין, נרצחו במנהרה ברפיח בסוף אוגוסט 2024.'+R('nyt'),
+     gaza:'כ-31,000', gazaS:'כ-36,000 בסוף מאי 2024, 67,194 באוקטובר 2025, לפי משרד הבריאות בעזה.'+R('tl25'),
+     after:['ארבעה חטופים חולצו בחיים בנוסייראת ב-8 ביוני 2024'+R('hostWiki'),'נסראללה חוסל וחיזבאללה הוכה קשות'+R('nasr'),'סינוואר חוסל באוקטובר 2024'+R('nyt')],
+     other:'מצדדי המשך הלחימה טוענים שהמערכה בלבנון וחיסול סינוואר שינו את המצב האסטרטגי ולא היו קורים בעסקה הזו. המבקרים טוענים שהתנאים שנחתמו בסוף דומים מאוד למתווה של מאי 2024.'},
+    {id:'mar25', tab:'מרץ 2025', sub:'הפסקת האש לא קורסת', d:Date.UTC(2025,2,18),
+     title:'הפסקת האש מינואר 2025 ממשיכה לשלב ב\'',
+     story:'בינואר 2025 נכנסה לתוקף הפסקת אש, ובשלב הראשון שוחררו 33 חטופים ישראלים. בשלב השני היו אמורים להשתחרר כל השאר. ישראל דרשה במקום זה לשחרר מחצית מהחטופים בתמורה להארכת השקט (מתווה ויטקוף), חמאס דרש לעבור לשלב השני, וב-18 במרץ ישראל חידשה את הלחימה.'+R('elcid','hostWiki'),
+     months:'7', money:[30e9,50e9], soldiers:65, soldiersS:'בתמרון בעזה: 402 בינואר 2025, 470 באוקטובר 2025.'+R('toi402','jns470'),
+     hostages:'4', hostagesS:'במרץ 2025 נחשבו 24 חטופים כחיים. באוקטובר 2025 חזרו בחיים 20.'+R('jta','tl25'),
+     gaza:'כ-20,000', gazaS:'46,913 בינואר 2025, 67,194 באוקטובר 2025, לפי משרד הבריאות בעזה.'+R('tlJan','tl25'),
+     after:['צה"ל השתלט על חלקים נרחבים מהרצועה ובהם העיר עזה'+R('gazaCity'),'הסכם אוקטובר 2025 החזיר את כל 20 החטופים החיים והגיע עם מסגרת בינלאומית: מועצת שלום וכוח ייצוב באישור מועצת הביטחון'+R('tl25')],
+     other:'מצדדי חידוש הלחימה טוענים שרק לחץ צבאי הביא את חמאס להסכים לתוכנית שכוללת ויתור על השלטון ופירוק נשק. המבקרים טוענים שהחטופים החיים היו חוזרים גם בשלב השני של ההסכם מינואר, בלי שבעה חודשי לחימה נוספים.'},
+  ];
+  SC.push(
+    {id:'kelavi', tab:'יוני 2025', sub:'עם כלביא', from:Date.UTC(2025,5,13), to:Date.UTC(2025,5,24),
+     title:'אילו ישראל לא הייתה יוצאת ל"עם כלביא"',
+     story:'ב-13 ביוני 2025 תקפה ישראל באיראן, והמלחמה נמשכה 12 ימים עד הפסקת אש ב-24 ביוני. ההצדקה שהוצגה: לפי סבא"א, לאיראן היה אורניום מועשר ל-60% בכמות שמספיקה לתשעה נשקים גרעיניים, וראש הממשלה הזהיר שהיא יכולה לייצר נשק בזמן קצר מאוד. ב-22 ביוני הצטרפה ארה"ב ותקפה את פורדו, נתנז ואיספהאן.'+R('wiki12'),
+     savesH:'מה היה נחסך אילו לא היינו יוצאים',
+     stats:[
+      {c:'h', b:'כ-30', t:'הרוגים בישראל', s:'32 אזרחים וחייל אחד לפי הסיכום; 28 לפי מד"א.'+R('wiki12')},
+      {c:'h', b:'כ-3,500', t:'פצועים', s:'לפי מרכז המידע הממשלתי.'+R('nii')},
+      {c:'h', b:'כ-20,000', t:'אזרחים שפונו מבתיהם', s:'נפגעו בין השאר סורוקה, מכון ויצמן ובתי הזיקוק בחיפה.'+R('wiki12')},
+      {c:'h', b:'1,060–1,190', t:'הרוגים באיראן', s:'לפי ממשלת איראן ולפי ארגון HRANA, שמנה כ-436 אזרחים.'+R('wiki12')},
+      {c:'m', b:'כ-20 מיליארד ₪', t:'עלות ישירה', s:'כ-1.7 מיליארד ₪ ליום. בלי אובדן התוצר מהשבתת המשק.'+R('marker')},
+      {c:'m', b:'18,766', t:'תביעות נזק בארבעה ימים', s:'לקרן הפיצויים, עד 17 ביוני 2025.'+R('kelaviClaims')},
+     ],
+     dipH:'המחיר המדיני והכלכלי', dipList:['ארה"ב הצטרפה לתקיפה ב-22 ביוני: שיא של שיתוף פעולה צבאי'+R('wiki12'),'מחירי הנפט עלו בכ-10% במהלך 12 הימים'+R('wiki12'),'בנק ישראל העריך את עלות המלחמה בכ-1% תוצר והעלה את תחזית הגירעון ויחס החוב'+R('boiIran')],
+     afterH:'מה הושג',
+     after:['אתרי הגרעין בנתנז, איספהאן, אראק ופורדו הותקפו; סבא"א אישר שמפעל צנטריפוגות באיספהאן הושמד'+R('wiki12'),'צה"ל דיווח שהשמיד כשני שלישים ממשגרי הטילים הבליסטיים של איראן'+R('wiki12'),'הפנטגון העריך עיכוב של שנה עד שנתיים בתוכנית הגרעין; הערכה מודיעינית מוקדמת דיברה על חודשים ספורים'+R('wiki12')],
+     other:'מצדדי המבצע טוענים שבלעדיו איראן הייתה מתקרבת לנשק גרעיני, ושהשמדת משגרים ומפעלי טילים הצילה חיים במערכה הבאה. המבקרים מציינים שסבא"א ומשקיפים רבים מעריכים שאיראן הוציאה את האורניום המועשר לפני התקיפות, ושפחות משנה אחר כך פרצה מלחמה גדולה יותר.'},
+    {id:'roar', tab:'פברואר 2026', sub:'שאגת הארי', from:Date.UTC(2026,1,28), to:Date.UTC(2026,3,8),
+     title:'אילו ישראל לא הייתה יוצאת ל"שאגת הארי"',
+     story:'ב-28 בפברואר 2026 פתחו ישראל וארה"ב במלחמה נגד איראן. לפי סיכום המכון למחקרי ביטחון לאומי, המטרה המדינית העליונה הייתה הפלת המשטר, והמטרה הצבאית הייתה שחיקה של הגרעין, הטילים והשלוחים. חיזבאללה הצטרף ב-5 במרץ. בסביבות 8 באפריל הוכרזה הפסקת אש בין ארה"ב לאיראן.'+R('inss26','wiki26'),
+     savesH:'מה היה נחסך אילו לא היינו יוצאים',
+     stats:[
+      {c:'h', b:'72–84', t:'הרוגים ישראלים', s:'31 אזרחים ו-40 עד 53 חיילים, כולל החזית בלבנון. הספירות משתנות לפי התאריך והמקור.'+R('wiki26','simple26')},
+      {c:'h', b:'כ-9,200', t:'פצועים ישראלים', s:'לפי מרכז המידע הממשלתי.'+R('nii')},
+      {c:'h', b:'כ-'+nf.format(Math.round(40*PERFAM/10)*10), t:'בני משפחה שכולים', s:'אומדן ל-40 החיילים שנפלו: כ-5 לכל חלל'},
+      {c:'h', b:'3,375–7,650', t:'הרוגים באיראן', s:'מהמספר הרשמי של איראן ועד ספירת ארגון זכויות האדם הנגאו. בלבנון: 4,393 לפי משרד הבריאות שם.'+R('milsp','leb','wiki26')},
+      {c:'m', b:'35–47 מיליארד ₪', t:'עלות ישירה', s:'35 מיליארד לפי הערכת האוצר (22 לביטחון, 12 לפיצויים); 47 מיליארד לפי הערכה בשבוע השישי.'+R('kipa','calc47')},
+      {c:'m', b:'9.5 מיליארד ₪', t:'לכל שבוע של השבתת המשק', s:'הערכת משרד האוצר בתחילת המלחמה.'+R('globes')},
+     ],
+     dipH:'המחיר המדיני והאזורי', dipList:['לפי המכון למחקרי ביטחון לאומי, מעמדה המדיני של ישראל נחלש, בין השאר בגלל התפיסה שהיא קשורה לממשל טראמפ'+R('inss26'),'איראן סגרה את מצר הורמוז והחלה לגבות מס מספינות'+R('inss26'),'מדינות המפרץ ספגו פגיעות בשדות תעופה, נמלים ותשתיות אנרגיה'+R('inss26')],
+     afterH:'מה הושג ומה לא',
+     after:['<b>הושג:</b> בכירים איראנים חוסלו, ובהם עלי לריג\'אני; חיל האוויר והצי של משמרות המהפכה ותעשיית הנשק נפגעו; שיתוף הפעולה הצבאי עם ארה"ב הגיע לשיא'+R('inss26'),'<b>לא הושג:</b> המשטר שרד ומינה את מוג\'תבא חמינאי למנהיג; כ-440 ק"ג אורניום מועשר ל-60% שרדו; לאיראן נשארו 60%–70% מיכולת השיגור; חיזבאללה לא פורק'+R('inss26')],
+     other:'מצדדי המלחמה טוענים שאיראן שיקמה את הגרעין והטילים אחרי 2025, שהמתנה הייתה מחמירה את האיום, ושההרתעה שוקמה. המבקרים, וגם סיכום המכון למחקרי ביטחון לאומי, מציינים שהמטרה המדינית לא הושגה, שאתגר הגרעין נותר בעינו ושהמחיר האזורי והמדיני היה כבד.'}
+  );
+  const DIP=[
+    {d:Date.UTC(2024,0,26), dd:'ינואר 2024', k:'משפט', t:'תביעת דרום אפריקה בבית הדין הבינלאומי לצדק', s:'בית הדין הורה לישראל לנקוט צעדים זמניים. התיק עדיין מתברר.', src:['icj']},
+    {d:Date.UTC(2024,3,18), dd:'2024', k:'כלכלה', t:'שלוש סוכנויות הדירוג הורידו את דירוג האשראי של ישראל', s:'מודי\'ס, S&P ופיץ\', במהלך 2024. פירוט למטה.', src:['ratings']},
+    {d:Date.UTC(2024,10,21), dd:'נובמבר 2024', k:'משפט', t:'צווי מעצר נגד נתניהו וגלנט בבית הדין הפלילי בהאג', s:'יחד עם צו נגד מפקד חמאס מוחמד דף. ישראל דוחה את סמכות בית הדין.', src:['icc']},
+    {d:Date.UTC(2025,2,30), dd:'מרץ 2025', k:'דעת קהל', t:'53% מהאמריקאים עם עמדה שלילית כלפי ישראל', s:'לעומת 42% ב-2022. העלייה חדה במיוחד בקרב צעירים.', src:['pew']},
+    {d:Date.UTC(2025,6,29), dd:'יולי 2025', k:'מחקר', t:'הנציבות האירופית הציעה להשעות חלקית את ישראל מ"הורייזן אירופה"', s:'הצעה לחסום חברות הזנק ישראליות מקרן EIC Accelerator, בנימוק המצב ההומניטרי בעזה. ההצעה לא אושרה, ונכון לדצמבר 2026 היא עדיין נדונה.', src:['horizon']},
+    {d:Date.UTC(2025,7,8), dd:'אוגוסט 2025', k:'נשק', t:'גרמניה עצרה יצוא נשק שיכול לשמש בעזה', s:'הקנצלר מרץ קשר את ההחלטה לתוכנית לכבוש את העיר עזה.', src:['germany']},
+    {d:Date.UTC(2025,8,21), dd:'ספטמבר 2025', k:'הכרה', t:'בריטניה, קנדה, אוסטרליה ופורטוגל הכירו במדינה פלסטינית', s:'147 מתוך 193 חברות האו"ם מכירות בה.', src:['recog']},
+    {d:Date.UTC(2025,10,17), dd:'נובמבר 2025', k:'שיפור', up:1, t:'גרמניה הסירה את המגבלות', s:'בנימוק שהפסקת האש מ-10 באוקטובר ייצבה את המצב.', src:['germany']},
+    {d:Date.UTC(2025,11,4), dd:'דצמבר 2025', k:'תרבות', t:'ספרד, אירלנד והולנד הודיעו על חרם על האירוויזיון 2026', s:'בגלל השתתפות ישראל. בפועל החרימו ארבע מדינות מהאיחוד האירופי.', src:['euro','eu26']},
+    {d:Date.UTC(2026,0,30), dd:'ינואר 2026', k:'שיפור', up:1, t:'מודי\'ס העלתה את תחזית הדירוג ליציבה', s:'הדירוג עצמו נשאר נמוך בשלוש דרגות מלפני המלחמה.', src:['ratings']},
+    {d:Date.UTC(2026,4,15), dd:'מאי 2026', k:'סנקציות', t:'האיחוד האירופי הטיל סנקציות על תנועת ההתיישבות נחלה', s:'כחלק מצעדים נגד אלימות מתנחלים בגדה המערבית.', src:['eu26']},
+    {d:Date.UTC(2026,11,15), dd:'דצמבר 2026', k:'שיפור', up:1, t:'האיחוד האירופי בוחן מחדש את הצעדים שהציע נגד ישראל', s:'אחרי חילופי הממשלה בישראל. ההצעה להשעיה חלקית מהורייזן אירופה עדיין על השולחן.', src:['reset']},
+  ];
+  $('tabs').innerHTML=SC.map((s,i)=>`<button type="button" role="tab" id="tab-${s.id}" aria-selected="${i===0}" aria-controls="scard" data-i="${i}">${s.tab}<small>${s.sub}</small></button>`).join('');
+  $('tabs').addEventListener('click',e=>{const b=e.target.closest('button');if(b)showSc(+b.dataset.i);});
+  function showSc(i){
+    const s=SC[i];
+    $('tabs').querySelectorAll('button').forEach(b=>b.setAttribute('aria-selected',+b.dataset.i===i?'true':'false'));
+    $('scard').setAttribute('aria-labelledby','tab-'+s.id);
+    const TL_END=Date.UTC(2026,11,29), span=TL_END-START, pos=t=>(t-START)/span*100;
+    const from=s.from||s.d, to=s.to||ACT_END;
+    $('tl').innerHTML=`<div class="rail"></div><div class="saved" style="right:${pos(from)}%;width:${Math.max(.8,pos(to)-pos(from))}%"></div><div class="mark" style="right:${pos(from)}%"></div>`+
+      `<span class="lab" style="right:0;transform:none">7.10.23</span>`+[2025,2026].map(y=>`<span class="lab" style="right:${pos(Date.UTC(y,0,1))}%">${y}</span>`).join('')+`<span class="lab" style="left:0;right:auto;transform:none">12.26</span>`;
+    const fam=s.soldiers?Math.round(s.soldiers*PERFAM/50)*50:0;
+    const stats=s.stats||[
+      {c:'h',b:'כ-'+s.soldiers,t:'חיילים שנפלו בעזה',s:s.soldiersS},
+      {c:'h',b:'כ-'+nf.format(fam),t:'בני משפחה שכולים',s:'אומדן: כ-5 בני משפחה לכל חלל'},
+      {c:'h',b:s.hostages,t:'חטופים שלא חזרו בחיים',s:s.hostagesS},
+      {c:'h',b:s.gaza,t:'הרוגים בעזה',s:s.gazaS},
+      {c:'m',b:range(s.money[0],s.money[1]),t:'הוצאה ישירה',s:'מהערכה זהירה להערכה מלאה, בלי מלחמות איראן'},
+      {c:'m',b:s.months,t:'חודשי לחימה בעזה',s:'≈ '+count(s.money[0]/264000/1000)+'–'+count(s.money[1]/264000/1000)+' אלף שנות עבודה של מורה'},
+    ];
+    const dipItems=s.dipList||DIP.filter(d=>d.d>=s.d && !d.up).map(d=>`<b>${d.dd}:</b> ${d.t}${R(...d.src)}`);
+    $('scard').innerHTML=`
+      <div><h3>${s.title}</h3><p class="story" style="margin-top:8px">${s.story}</p></div>
+      <div><div class="sub-h">${s.savesH||'מה היה נחסך, עד הפסקת האש באוקטובר 2025'}</div>
+        <div class="saves">${stats.map(x=>`<div class="save ${x.c}"><b>${x.b}</b><span>${x.t}</span><small>${x.s}</small></div>`).join('')}</div></div>
+      <div><div class="sub-h">${s.dipH||'המחיר המדיני ששולם אחרי נקודה זו'}</div>
+        <ul class="blist">${dipItems.map(d=>`<li>${d}</li>`).join('')}</ul></div>
+      <div><div class="sub-h">${s.afterH||'מה קרה אחרי נקודה זו'}</div><ul class="blist">${s.after.map(a=>`<li>${a}</li>`).join('')}</ul></div>
+      <div class="other"><div class="sub-h">שני צדדים לשאלה</div><p>${s.other}</p></div>`;
+  }
+  showSc(0);
+
+  /* ---------- diplomacy ---------- */
+  $('dip').innerHTML=DIP.map(d=>`<div class="dev${d.up?' up':''}"><span class="d">${d.dd}</span><div class="t"><span class="k">${d.k}</span><b>${d.t}${R(...d.src)}</b><small>${d.s}</small></div></div>`).join('');
+  const RT=[
+    {a:'מודי\'ס',s:['A1','A2','Baa1'],n:'3 דרגות למטה ב-2024. תחזית יציבה'},
+    {a:'S&P',s:['AA-','A+','A'],n:'2 דרגות למטה ב-2024. תחזית יציבה'},
+    {a:'פיץ\'',s:['A+','A'],n:'דרגה אחת למטה ב-2024. תחזית שלילית'},
+  ];
+  $('ratings').innerHTML=RT.map(r=>`<div class="rt"><b>${r.a}</b><div><div class="steps" dir="ltr" style="justify-content:flex-end">${r.s.map((x,i)=>(i?'<span class="arr">→</span>':'')+x).join(' ')}</div><span class="small">${r.n}</span></div></div>`).join('');
+
+  /* ---------- price items ---------- */
+  const CATS=[{id:'ppl',n:'כוח אדם'},{id:'ad',n:'הגנה אווירית'},{id:'fly',n:'שעות טיסה'},{id:'airm',n:'חימוש אווירי'},{id:'inf',n:'חי"ר ונ"ט'},{id:'art',n:'ארטילריה'},{id:'arm',n:'שריון'},{id:'sea',n:'ים'}];
+  const I=[
+    {id:'res',c:'ppl',n:'יום מילואים לחייל',lo:1000,hi:1000,u:'יום',st:'ok',s:['srugim'],k:1},
+    {id:'tamir',c:'ad',n:'מיירט כיפת ברזל',lo:50e3*USD,hi:100e3*USD,u:'מיירט',st:'ok',s:['wallaInt'],k:1},
+    {id:'sling',c:'ad',n:'מיירט קלע דוד',lo:1e6,hi:1e6*USD,u:'מיירט',st:'ok',s:['calcInt'],k:1},
+    {id:'arrow2',c:'ad',n:'מיירט חץ 2',lo:1e6*USD,hi:1.5e6*USD,u:'מיירט',st:'draft',s:[]},
+    {id:'arrow3',c:'ad',n:'מיירט חץ 3',lo:2.2e6,hi:3e6*USD,u:'מיירט',st:'ok',s:['calcInt','maarivInt'],k:1},
+    {id:'barak',c:'ad',n:'מיירט ברק 8',lo:0.5e6*USD,hi:1e6*USD,u:'מיירט',st:'ok',s:['wallaInt']},
+    {id:'beam',c:'ad',n:'יירוט באור איתן (לייזר)',lo:5,hi:20,u:'יירוט',st:'ok',s:['beam'],k:1,txt:'שקלים בודדים'},
+    {id:'f16',c:'fly',n:'F-16',lo:8e3*USD,hi:21e3*USD,u:'שעה',st:'ok',s:['makoUS','makor']},
+    {id:'f15',c:'fly',n:'F-15',lo:18e3*USD,hi:25e3*USD,u:'שעה',st:'ok',s:['makoUS']},
+    {id:'f35',c:'fly',n:'שעת טיסה של F-35 אדיר',lo:35e3*USD,hi:44e3*USD,u:'שעה',st:'ok',s:['makor'],k:1},
+    {id:'apache',c:'fly',n:'מסוק קרב אפאצ\'י',lo:5e3*USD,hi:6e3*USD,u:'שעה',st:'ok',s:['wion']},
+    {id:'uav',c:'fly',n:'כטמ"ם הרון / הרמס',lo:1.5e3*USD,hi:3e3*USD,u:'שעה',st:'draft',s:[]},
+    {id:'mk84',c:'airm',n:'פצצה של טון (לא מונחית)',lo:16e3*USD,hi:16e3*USD,u:'פצצה',st:'ok',s:['twzMun']},
+    {id:'jdam',c:'airm',n:'ערכת הנחיה לפצצה (JDAM)',lo:21e3*USD,hi:38e3*USD,u:'ערכה',st:'ok',s:['twzMun'],k:1},
+    {id:'sdb',c:'airm',n:'פצצה קטנה ומדויקת (SDB)',lo:39e3*USD,hi:40e3*USD,u:'פצצה',st:'ok',s:['twzMun']},
+    {id:'hellfire',c:'airm',n:'טיל הלפייר',lo:70e3*USD,hi:213e3*USD,u:'טיל',st:'ok',s:['twzMun']},
+    {id:'spice',c:'airm',n:'פצצת ספייס',lo:200e3*USD,hi:200e3*USD,u:'פצצה',st:'draft',s:[]},
+    {id:'bullet',c:'inf',n:'כדור לרובה',lo:1.5,hi:1.5,u:'כדור',st:'draft',s:[]},
+    {id:'grenade',c:'inf',n:'רימון',lo:150,hi:200,u:'רימון',st:'draft',s:[]},
+    {id:'matador',c:'inf',n:'טיל כתף מטאדור',lo:5e3*USD,hi:6e3*USD,u:'טיל',st:'draft',s:[]},
+    {id:'spikelr',c:'inf',n:'טיל נ"ט גיל (ספייק)',lo:132e3*USD,hi:140e3*USD,u:'טיל',st:'ok',s:['spike'],k:1},
+    {id:'nlos',c:'inf',n:'טיל תמוז',lo:250e3*USD,hi:250e3*USD,u:'טיל',st:'ok',s:['spike']},
+    {id:'s155',c:'art',n:'פגז ארטילריה',lo:3e3*USD,hi:8.5e3*USD,u:'פגז',st:'ok',s:['d1'],k:1},
+    {id:'m120',c:'art',n:'פצמ"ר 120 מ"מ',lo:500*USD,hi:800*USD,u:'פצמ"ר',st:'draft',s:[]},
+    {id:'sting',c:'art',n:'פצמ"ר מונחה עוקץ פלדה',lo:10e3*USD,hi:10e3*USD,u:'פצמ"ר',st:'draft',s:[]},
+    {id:'tsmart',c:'arm',n:'פגז טנק חכם',lo:25e3,hi:50e3,u:'פגז',st:'draft',s:[]},
+    {id:'tank',c:'arm',n:'פגז טנק רגיל',lo:3e3*USD,hi:5e3*USD,u:'פגז',st:'draft',s:[]},
+    {id:'trophy',c:'arm',n:'יירוט של מעיל רוח',lo:15e3*USD,hi:20e3*USD,u:'יירוט',st:'draft',s:[]},
+    {id:'saarD',c:'sea',n:'יום בים של ספינת סער 6',lo:100e3,hi:150e3,u:'יום',st:'est',s:['t45','saar6'],k:1},
+    {id:'saarH',c:'sea',n:'שעת הפלגה, סער 6',lo:4e3,hi:6e3,u:'שעה',st:'est',s:['t45','saar6']},
+  ];
+  const IM={}; I.forEach(x=>IM[x.id]=x);
+  const priceTxt=x=>x.txt||range(x.lo,x.hi);
+  $('short').innerHTML=I.filter(x=>x.k).map(x=>`<div class="row"><div class="it">${x.n}</div><span class="ldr"></span><span class="pr">${priceTxt(x)}</span></div>`).join('');
+  const TAG={ok:'<span class="tag ok">מקור</span>',est:'<span class="tag est">אומדן</span>',draft:'<span class="tag draft">טיוטה</span>'};
+  $('full').innerHTML=CATS.map(c=>`<div class="gname">${c.n}</div>`+I.filter(x=>x.c===c.id).map(x=>`<div class="row"><div class="it">${x.n}<small>ל${x.u} · ${TAG[x.st]}${x.s.length?R(...x.s):''}</small></div><span class="ldr"></span><span class="pr">${priceTxt(x)}</span></div>`).join('')).join('');
+
+  /* ---------- battle cards ---------- */
+  const EQ=[
+    {k:'teacher',unit:264000,t:'שנות עבודה של מורה',s:'משרה מלאה, כ-22 אלף ₪ בחודש'},
+    {k:'flat',unit:2.33e6,t:'דירות בגודל ממוצע',s:'מחיר ממוצע, הלמ"ס, 2026'},
+    {k:'rent',unit:4919*12,t:'שנות שכר דירה למשפחה',s:'4,919 ₪ בחודש בממוצע'},
+    {k:'tower',unit:1e9,t:'מגדלי אשפוז כמו החדש בסורוקה',s:'מעל מיליארד ₪ לפרויקט'},
+    {k:'health',unit:63e9/365,t:'ימים של כל מערכת הבריאות',s:'תקציב 2026: 63 מיליארד ₪'},
+    {k:'edu',unit:97e9/365,t:'ימים של כל מערכת החינוך',s:'תקציב 2026: 97 מיליארד ₪'},
+  ];
+  const eqOne=(a,k)=>{const e=EQ.find(x=>x.k===k);return count(a/e.unit)+' '+e.t;};
+  const B=[
+    {t:'מטס של 4 מטוסי קרב',p:'שעתיים באוויר, 8 פצצות מונחות.',q:{f16:8,mk84:8,jdam:8},eq:'teacher'},
+    {t:'גל תקיפה של 100 מטוסים',p:'שלוש שעות באוויר, כ-240 פצצות מונחות.',q:{f16:150,f15:90,f35:60,mk84:200,jdam:200,sdb:40},eq:'teacher'},
+    {t:'ליל מטח מאיראן, 1 באוקטובר 2024',p:'181 טילים בליסטיים. ההערכה שפורסמה: כ-450 מיליון $ ליירוט.'+R('walla1oct'),q:{arrow3:181},hiQ:{arrow3:362},eq:'flat'},
+    {t:'שעה של היתקלות יבשתית',p:'פלוגה בקרב: טילי כתף, פגזי טנק, פצמ"רים מונחים וסיוע ממסוק.',q:{matador:2,tank:5,trophy:1,sting:4,hellfire:1,apache:1},eq:'rent'},
+    {t:'יום של סוללת ארטילריה',p:'כ-50 פגזים ביום.',q:{s155:50,res:6},eq:'rent'},
+    {t:'יום של ספינה בים',p:'ספינת סער 6 בסיור, ושני מיירטים נגד כטב"מים.',q:{saarD:1,barak:2},eq:'rent'},
+    {t:'יום של פלוגת מילואים',p:'100 לוחמים ביום לחימה, עם תחמושת.',q:{res:100,bullet:3000,grenade:20,matador:2,m120:6},eq:'rent'},
+    {t:'שיא הגיוס, סתיו 2023',p:'כ-300,000 מילואימניקים במשך חודש.'+R('srugim'),fixed:[9e9,9e9],eq:'health'},
+    {t:'כיבוש העיר עזה, 2025',p:'כ-60,000 מילואימניקים. הערכת מומחים לעלות המבצע.'+R('gazaCity'),fixed:[20e9,25e9],eq:'edu'},
+    {t:'שנת מילואים בשגרת 2026',p:'כ-40,000 מילואימניקים בכל רגע, לאורך שנה.'+R('srugim'),fixed:[14e9,14e9],eq:'health'},
+  ];
+  const lastB=[];
+  $('cards').innerHTML=B.map((b,i)=>{
+    let lo=0,hi=0;
+    if(b.fixed){[lo,hi]=b.fixed;}
+    else{const hq=b.hiQ||b.q;for(const id in b.q)lo+=IM[id].lo*b.q[id];for(const id in hq)hi+=IM[id].hi*hq[id];}
+    lastB[i]=(lo+hi)/2;
+    const mm=hi/lo>1.04?`<span class="minmax">מינימום ${money(lo)} · מקסימום ${money(hi)}</span>`:'';
+    return `<div class="card"><h4>${b.t}</h4><p>${b.p}</p><div class="cost">${range(lo,hi)}</div>${mm}<div class="eq">≈ ${eqOne((lo+hi)/2,b.eq)}</div></div>`;
+  }).join('');
+
+  /* ---------- converter ---------- */
+  const PRE=[
+    {l:'מיירט חץ 3',v:2.2e6,n:'לפי כלכליסט, 2026'},
+    {l:'ליל מטח מאיראן',v:450e6*USD,n:'1 באוקטובר 2024, ההערכה שפורסמה'},
+    {l:'יום לחימה מול איראן',v:1.6e9,n:'ממוצע, 2026'},
+    {l:'כיבוש העיר עזה',v:22.5e9,n:'אמצע הטווח של 20–25 מיליארד ₪'},
+    {l:'7 חודשי לחימה אחרי מרץ 2025',v:40e9,n:'אמצע הטווח בתרחיש "מה אם"'},
+    {l:'עם כלביא',v:20e9,n:'12 ימים מול איראן, יוני 2025'},
+    {l:'שאגת הארי',v:35e9,n:'הערכת משרד האוצר, 2026'},
+    {l:'כל המלחמה',v:405e9,n:'הערכת בנק ישראל, עד אפריל 2026'},
+  ];
+  $('presets').innerHTML=PRE.map((p,i)=>`<button type="button" class="chip" data-i="${i}" aria-pressed="false">${p.l}</button>`).join('');
+  function pick(i){
+    $('presets').querySelectorAll('button').forEach(b=>b.setAttribute('aria-pressed',+b.dataset.i===i?'true':'false'));
+    const a=PRE[i].v; $('convAmt').textContent=money(a); $('convNote').textContent=PRE[i].n;
+    $('eqs').innerHTML=EQ.map(e=>{const n=a/e.unit;return `<div class="eqc"><span class="n">${count(n)}</span><span class="t">${e.t}</span>${pict(n)}<span class="s">${e.s}</span></div>`;}).join('');
+  }
+  function pict(n){if(n<1)return'';let u=1;while(n/u>80)u*=10;const k=Math.max(1,Math.round(n/u));return `<div class="pict" aria-hidden="true">${'<i></i>'.repeat(k)}</div>`+(u>1?`<span class="s">כל ■ = ${nf.format(u)}</span>`:'');}
+  $('presets').addEventListener('click',e=>{const b=e.target.closest('button');if(b)pick(+b.dataset.i);});
+  pick(3);
+  $('perPerson').textContent=nf.format(Math.round(TOTAL/POP/100)*100)+' ₪';
+  $('perFamily').textContent=nf.format(Math.round(TOTAL/POP*4/100)*100)+' ₪';
+
+  /* ---------- future ---------- */
+  function chart(id,rows,max){$(id).innerHTML=rows.map(r=>`<div class="cr"><span class="y">${r.y}</span><span class="track"><i class="${r.hot?'hot':''}" style="width:${r.v/max*100}%"></i></span><span class="v">${r.v}%</span></div>`).join('');}
+  chart('chDef',[{y:'2022',v:4.3},{y:'2025',v:7.8,hot:1},{y:'2027 תרחיש',v:9.4,hot:1}],10);
+  chart('chDebt',[{y:'2022',v:60.5},{y:'2025',v:67.8,hot:1},{y:'2026 תחזית',v:68,hot:1}],75);
+  $('intYear').textContent=range(160e9*0.04,160e9*0.05);
+  $('intGen').textContent=range(160e9*0.04*25,160e9*0.05*25);
+})();
+</script>
+
+</body></html>

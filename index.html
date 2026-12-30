@@ -1,0 +1,94 @@
+<!DOCTYPE html>
+<html lang="he" dir="rtl"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>על חשבון העתיד | מחיר המלחמה</title>
+<meta name="description" content="מחיר המלחמה בחיים, בכסף ובשנים שיבואו. נתונים עם מקורות, השוואה לחיי היומיום ותרחישי מה אם.">
+<link rel="canonical" href="https://barakey82.github.io/al-heshbon-haatid/">
+<link rel="icon" href="./favicon.svg" type="image/svg+xml">
+<meta name="theme-color" content="#0b0b0c">
+<meta property="og:type" content="website"><meta property="og:locale" content="he_IL"><meta property="og:site_name" content="על חשבון העתיד">
+<meta property="og:title" content="על חשבון העתיד | מחיר המלחמה"><meta property="og:description" content="מחיר המלחמה בחיים, בכסף ובשנים שיבואו. נתונים עם מקורות, השוואה לחיי היומיום ותרחישי מה אם."><meta property="og:url" content="https://barakey82.github.io/al-heshbon-haatid/">
+<meta property="og:image" content="https://barakey82.github.io/al-heshbon-haatid/share.png"><meta property="og:image:width" content="1200"><meta property="og:image:height" content="630"><meta name="twitter:card" content="summary_large_image">
+<link rel="stylesheet" href="./fonts/fonts.css">
+<style>
+:root{--ground:#0b0b0c;--paper:#171617;--ink:#efedec;--muted:#aaa6a5;--line:#3a3839;--line-strong:#7f7a7b;--war:#f0485a;--war-soft:#31141a;--life:#7db8ee;--life-soft:#122539;--grief:#d9d5d3;--grief-soft:#1f1d1e;--war-deep:#650e1e;--hostages:#ffd02e;--hostages-dim:#8f6f12;--doubt:#c9c4c2;--doubt-soft:#2a2829;color-scheme:dark;--space-1:4px;--space-2:8px;--space-3:12px;--space-4:16px;--space-5:24px;--space-6:48px;--radius-sm:2px;--radius-md:4px;--radius-pill:999px;--font-display:"Karantina","Assistant","Arial Hebrew",sans-serif;--font-body:"Assistant","Arial Hebrew","Segoe UI",system-ui,sans-serif}
+.mm{direction:rtl;font-family:var(--font-body);font-size:17px;line-height:1.55;color:var(--ink);background:var(--ground);padding:var(--space-4);margin:0}
+.mm *{box-sizing:border-box;min-width:0}
+.mm p,.mm h3,.mm ul{margin:0}
+.mm :focus-visible{outline:3px solid var(--ink);outline-offset:2px}
+.mm-num{font-family:var(--font-display);font-weight:700;font-size:48px;line-height:1;font-variant-numeric:tabular-nums}
+.mm-note{font-size:14px;line-height:1.45;color:var(--muted)}
+.mm-label{font-size:16px;font-weight:700;line-height:1.3}
+.mm-h{font-family:var(--font-display);font-size:36px;font-weight:700;line-height:1}
+.mm-grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(180px,1fr));gap:var(--space-3)}
+.mm-stat{display:grid;gap:var(--space-1);align-content:start;padding:var(--space-4);border-radius:var(--radius-md)}
+.mm-stat.war{background:var(--war-soft)}.mm-stat.war .mm-num{color:var(--war)}
+.mm-stat.life{background:var(--life-soft)}.mm-stat.life .mm-num{color:var(--life)}
+.mm-stat.grief{background:var(--grief-soft)}.mm-stat.grief .mm-num{color:var(--grief)}
+.mm-ticker{background:var(--paper);border:1px solid var(--line);border-radius:var(--radius-md);padding:var(--space-4);display:grid;gap:var(--space-1)}
+.mm-ticker .mm-num{font-size:72px;color:var(--war)}
+.mm-receipt{background:var(--paper);padding:20px var(--space-4) 32px;--t:10px;-webkit-mask:conic-gradient(from -45deg at bottom,#0000,#000 1deg 89deg,#0000 90deg) 50%/calc(2*var(--t)) 100%;mask:conic-gradient(from -45deg at bottom,#0000,#000 1deg 89deg,#0000 90deg) 50%/calc(2*var(--t)) 100%}
+.mm-receipt header{text-align:center;border-bottom:2px dashed var(--line);padding-bottom:var(--space-3);margin-bottom:var(--space-2)}
+.mm-row{display:flex;align-items:baseline;gap:var(--space-2);padding-block:5px}
+.mm-row i{flex:1;border-bottom:2px dotted var(--line);transform:translateY(-5px);min-width:14px}
+.mm-row b{white-space:nowrap;font-variant-numeric:tabular-nums}
+.mm-row small{display:block}
+.mm-total{display:flex;justify-content:space-between;align-items:baseline;border-top:2px dashed var(--line);margin-top:var(--space-3);padding-top:var(--space-3)}
+.mm-total .mm-num{font-size:36px;color:var(--war)}
+.mm-tag{display:inline-block;font-size:13px;font-weight:700;padding:1px 7px;border-radius:var(--radius-sm)}
+.mm-tag.source{background:var(--life-soft);color:var(--life)}.mm-tag.estimate{background:var(--doubt-soft);color:var(--doubt)}.mm-tag.unverified{background:var(--ground);color:var(--muted);border:1px solid var(--line-strong)}
+.mm-chips{display:flex;flex-wrap:wrap;gap:var(--space-2)}
+.mm-chip{font:600 16px/1.2 var(--font-body);min-height:44px;padding:8px 16px;border:1px solid var(--line-strong);border-radius:var(--radius-pill);background:var(--paper);color:var(--ink);cursor:pointer}
+.mm-chip:hover{border-color:var(--ink)}.mm-chip[aria-pressed=true]{background:var(--ink);color:var(--paper);border-color:var(--ink)}
+.mm-dots{display:flex;flex-wrap:wrap;gap:3px}.mm-dots i{width:6px;height:6px;border-radius:50%;background:var(--grief)}
+.mm-bars{display:grid;gap:10px}.mm-bar{display:grid;grid-template-columns:6em 1fr 4em;gap:10px;align-items:center}
+.mm-bar span{height:22px;background:var(--line);border-radius:var(--radius-sm);overflow:hidden}.mm-bar span i{display:block;height:100%;background:var(--ink)}.mm-bar.now span i{background:var(--war)}
+.mm-bar b{font-variant-numeric:tabular-nums}
+.mm-scenario{background:var(--paper);border:1px solid var(--line);border-radius:var(--radius-md);padding:var(--space-4);display:grid;gap:var(--space-4)}
+.mm-sides{display:grid;grid-template-columns:repeat(auto-fit,minmax(200px,1fr));gap:var(--space-4);background:var(--doubt-soft);border-radius:var(--radius-md);padding:var(--space-4)}
+.mm-event{display:grid;grid-template-columns:6.5em 1fr;gap:var(--space-3);padding-block:var(--space-3);border-bottom:1px solid var(--line)}
+
+html{scroll-behavior:smooth;scroll-padding-top:72px}body.mm{padding:0;overflow-x:clip}
+.in{max-width:1080px;margin:0 auto;padding-inline:16px}section{padding-block:64px}
+h1,h2{font-family:var(--font-display);font-weight:700;margin:0;text-wrap:balance}h2{font-size:clamp(40px,8vw,60px);line-height:1}
+.lede{font-size:19px;line-height:1.5;color:var(--muted);max-width:56ch;margin-top:12px!important}
+a{color:inherit}.mm-total{gap:12px}.mm-total .mm-num{text-align:left}.mm-num{overflow-wrap:normal}sup a{text-decoration:none;color:inherit;font-size:12px}.mm-grid{margin-top:24px}
+@media(prefers-reduced-motion:reduce){html{scroll-behavior:auto}}
+</style></head><body class="mm">
+<style>
+.hero{border-bottom:1px solid var(--line);padding-block:0 64px}
+nav{display:flex;gap:4px 20px;flex-wrap:wrap;padding-block:12px}nav a{color:var(--ink);text-decoration:none;font-weight:600;min-height:44px;display:flex;align-items:center}nav a:hover{text-decoration:underline}
+.hg{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,330px),1fr));gap:32px 48px;align-items:center;padding-top:24px}
+h1{font-size:clamp(88px,22vw,168px);line-height:.84}.hero p.sub{font-size:21px;line-height:1.45;margin-top:20px;max-width:34ch}
+.cta{display:inline-flex;align-items:center;min-height:48px;margin-top:24px;padding:8px 22px;background:var(--life);color:var(--ground);font-weight:700;text-decoration:none;border-radius:4px}
+.hero .mm-receipt{color:var(--ink)}
+</style>
+<header class="hero"><div class="in"><nav aria-label="ניווט"><a href="#human">המחיר האנושי</a><a href="#instead">מה ויתרנו</a><a href="#whatif">מה אם?</a><a href="#debt">החוב</a><a href="./points/">הפסד בנקודות</a><a href="./data/">כל הנתונים</a></nav>
+<div class="hg"><div><h1>על חשבון<br><span style="color:var(--life)">העתיד</span></h1><p class="sub">מחיר המלחמה: בחיים, בכסף ובשנים שיבואו.</p><a class="cta" href="./points/">הפסד בנקודות: געו במחיר</a></div>
+<div class="mm-receipt"><header><h3 class="mm-h">חשבון לאומי</h3><p class="mm-note">הערכת בנק ישראל, אוקטובר 2023 עד אפריל 2026<sup><a href="#s1">[1]</a></sup></p></header><div class="mm-row"><div>ביטחון</div><i></i><b>294 מיליארד ₪</b></div><div class="mm-row"><div>הוצאות אזרחיות</div><i></i><b>58 מיליארד ₪</b></div><div class="mm-row"><div>קרן הפיצויים</div><i></i><b>39 מיליארד ₪</b></div><div class="mm-row"><div>ריבית</div><i></i><b>14 מיליארד ₪</b></div><div class="mm-total"><span class="mm-h">סה"כ</span><span class="mm-num">405 מיליארד ₪</span></div><div class="mm-row"><div>חלקו של כל תושב, כולל תינוקות</div><i></i><b>כ-40,100 ₪</b></div></div></div></div></header>
+<main>
+<section id="human" style="background:var(--grief-soft)"><div class="in"><h2>את זה אי אפשר לתמחר</h2><p class="lede">2,074 בני אדם נהרגו בצד הישראלי: 1,053 אנשי כוחות הביטחון, 936 אזרחים ו-85 זרים.<sup><a href="#s2">[2]</a></sup> כל נקודה היא אדם.</p>
+<div class="mm-dots" id="dots" role="img" aria-label="2,074 נקודות, אחת לכל הרוג" style="margin-top:24px"></div>
+<div class="mm-grid"><div class="mm-stat grief" style="padding-inline:0"><span class="mm-num">1,216</span><span class="mm-label">ילדים שהתייתמו</span><span class="mm-note">נובמבר 2026<sup><a href="#s2">[2]</a></sup></span></div><div class="mm-stat grief" style="padding-inline:0"><span class="mm-num">7,150+</span><span class="mm-label">בני משפחה שכולים חדשים</span><span class="mm-note">הורים, אלמנות, יתומים ואחים<sup><a href="#s6">[6]</a></sup></span></div><div class="mm-stat grief" style="padding-inline:0"><span class="mm-num">75,000</span><span class="mm-label">הרוגים ברצועת עזה</span><span class="mm-note">לפי משרד הבריאות שבשליטת חמאס. לא מבחין בין לוחמים לאזרחים<sup><a href="#s3">[3]</a></sup></span></div></div></div></section>
+<section id="instead"><div class="in"><h2>על מה ויתרנו</h2><p class="lede">בחרו חלק מהחשבון וראו מה הוא שווה בחיים האזרחיים.</p>
+<div class="mm-chips" id="chips" role="group" aria-label="בחירת סכום" style="margin-top:24px"></div><p style="margin-top:20px"><span class="mm-num" id="amt" style="color:var(--war);font-size:64px"></span></p><div class="mm-grid" id="eq"></div></div></section>
+<style>.sc{list-style:none;padding:0;margin:24px 0 0!important}.sc li{display:grid;grid-template-columns:2fr 1.3fr 1.3fr;gap:4px 16px;padding-block:14px;border-top:1px solid var(--line);align-items:baseline}.sc .g{color:var(--grief);font-weight:700}.sc .l{color:var(--life);font-weight:700}@media(max-width:600px){.sc li{grid-template-columns:1fr 1fr}.sc .mm-label{grid-column:1/-1}}</style>
+<section id="whatif" style="background:var(--paper)"><div class="in"><h2>ומה אם?</h2><p class="lede">חמש נקודות שבהן אפשר היה לבחור אחרת. ליד כל אחת: מי שנהרגו מאז, וההוצאה הישירה, לפי אומדן שלנו או לפי פרסומים. ההרוגים בעזה, באיראן ובלבנון מופיעים בעמוד המלא.</p>
+<ul class="sc"><li><span class="mm-label">ההפוגה של נובמבר 2023 נמשכת</span><span class="g">כ-400 חיילים</span><span class="l">100–170 מיליארד ₪</span></li><li><span class="mm-label">מתווה ביידן מתקבל, יוני 2024</span><span class="g">כ-180 חיילים</span><span class="l">60–120 מיליארד ₪</span></li><li><span class="mm-label">הפסקת האש של ינואר 2025 לא קורסת</span><span class="g">כ-65 חיילים</span><span class="l">30–50 מיליארד ₪</span></li><li><span class="mm-label">בלי עם כלביא, יוני 2025</span><span class="g">כ-30 הרוגים בישראל</span><span class="l">כ-20 מיליארד ₪</span></li><li><span class="mm-label">בלי שאגת הארי, 2026</span><span class="g">72–84 הרוגים ישראלים</span><span class="l">35–47 מיליארד ₪</span></li></ul>
+<div class="mm-sides" style="margin-top:24px"><div><p class="mm-label">מי שתומכים בהחלטות שהתקבלו</p><p>הלחץ הצבאי הביא את העסקאות, פגע בחמאס ובחיזבאללה ועיכב את תוכנית הגרעין של איראן.</p></div><div><p class="mm-label">מי שמבקרים אותן</p><p>אפשר היה להגיע לתנאים דומים מוקדם יותר, והאיום האיראני לא הוסר.</p></div></div>
+<p style="margin-top:20px"><a href="./data/#whatif">כל התרחישים, עם המקורות והטיעונים המלאים</a></p></div></section>
+<section id="debt" style="background:var(--war-deep);color:var(--ink)"><div class="in"><style>#debt .lede,#debt .mm-note{color:inherit;opacity:.82}.big{font:700 clamp(64px,17vw,132px)/.9 var(--font-display);margin-top:28px!important}.kids{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,280px),1fr));gap:32px;margin-top:36px}#debt .mm-bar{grid-template-columns:5.5em 1fr 4em}#debt .mm-bar span{background:color-mix(in srgb,currentColor 18%,transparent)}#debt .mm-bar span i{background:currentColor}</style>
+<h2>החשבון עובר הלאה</h2><p class="lede">חלק גדול מהמלחמה מומן בהלוואות. מי שנולדו ב-2023 יהיו בני 25 ב-2048, ועדיין ישלמו עליהן ריבית.</p>
+<p class="big">160–200 מיליארד ₪</p><p class="mm-label">ריבית במשך 25 שנה על תוספת החוב מהמלחמה</p><p class="mm-note">אומדן שלנו: תוספת חוב של כ-160 מיליארד ₪, ריבית של 4%–5%, בלי פירעון ובלי ריבית דריבית.</p>
+<div class="kids"><div><p class="mm-label" style="margin-bottom:12px">החוב הממשלתי, אחוז מהתוצר<sup><a href="#s5">[5]</a></sup></p><div class="mm-bars"><div class="mm-bar">2022<span><i style="width:60.5%"></i></span><b>60.5%</b></div><div class="mm-bar">2025<span><i style="width:67.8%"></i></span><b>67.8%</b></div><div class="mm-bar">2026 תחזית<span><i style="width:68%"></i></span><b>68%</b></div></div><p class="mm-note" style="margin-top:8px">הסקאלה: 0% עד 100%.</p></div>
+<div><p class="mm-label" style="margin-bottom:12px">תקציב 2026, מיליארדי ₪<sup><a href="#s4">[4]</a></sup></p><div class="mm-bars"><div class="mm-bar">ריבית<span><i style="width:90.1%"></i></span><b>63.05</b></div><div class="mm-bar">בריאות<span><i style="width:91.1%"></i></span><b>63.74</b></div></div><p class="mm-note" style="margin-top:8px">הסקאלה: 0 עד 70. הריבית היא על כל חוב המדינה, גם מלפני המלחמה.</p></div></div></div></section>
+</main>
+<footer><div class="in" style="padding-block:48px"><h2 style="font-size:40px">מאיפה המספרים</h2><ol class="mm-note" style="padding-inline-start:22px"><li id="s1" style="padding-block:3px"><a style="color:var(--ink)" href="https://www.globes.co.il/news/article.aspx?did=1001558609">גלובס: בנק ישראל, 405 מיליארד ₪</a></li><li id="s2" style="padding-block:3px"><a style="color:var(--ink)" href="https://www.gov.il/BlobFolder/reports/merkaz2026/he/%D7%A9%D7%9C%D7%95%D7%A9%20%D7%A9%D7%A0%D7%99%D7%9D%20%D7%9C%D7%9E%D7%9C%D7%97%D7%9E%D7%94%20-%20%D7%A8%D7%99%D7%9B%D7%95%D7%96%20%D7%A0%D7%AA%D7%95%D7%A0%D7%99%20%D7%9E%D7%99%D7%93%D7%A2%20%D7%95%D7%99%D7%93%D7%A2%20-%20%D7%93%D7%A6%D7%9E%D7%91%D7%A8%202026.pdf">מרכז המידע הממשלתי: שלוש שנים למלחמה, דצמבר 2026</a></li><li id="s3" style="padding-block:3px"><a style="color:var(--ink)" href="https://www.washingtonpost.com/world/2026/12/29/gaza-death-toll-passes-75000-health-ministry-says/">Washington Post: 75,000 הרוגים בעזה</a></li><li id="s4" style="padding-block:3px"><a style="color:var(--ink)" href="https://www.bizportal.co.il/guides/news/article/20041286">ביזפורטל: תשלומי הריבית ב-2026</a></li><li id="s5" style="padding-block:3px"><a style="color:var(--ink)" href="https://www.idi.org.il/articles/67855">המכון הישראלי לדמוקרטיה: אתגרי תקציב 2027</a></li><li id="s6" style="padding-block:3px"><a style="color:var(--ink)" href="https://www.maariv.co.il/news/military/article-1373210">מעריב: 1,318 חללי מערכות ישראל ומשפחות השכול</a></li><li id="s7" style="padding-block:3px"><a style="color:var(--ink)" href="https://www.themarker.com/allnews/2026-01-27/ty-article/0000019c-0099-d39f-a5be-3bbd8cad0000">TheMarker: עם כלביא עלה 20 מיליארד ₪</a></li><li id="s8" style="padding-block:3px"><a style="color:var(--ink)" href="https://www.calcalistech.com/ctechnews/article/b1ecvay5we">Calcalist: יום לחימה מול איראן</a></li></ol><p class="mm-note">הנתונים נכונים ל-29 בדצמבר 2026. טווחי העלות בתרחישי העסקאות הם אומדן גס שלנו; השיטה מפורטת <a style="color:var(--ink)" href="./data/#sources">באינפוגרפיקה המלאה</a>.</p></div></footer>
+<script>{
+const $=i=>document.getElementById(i),nf=x=>x>=1e6?(Math.round(x/1e5)/10).toLocaleString('he-IL')+' מיליון':(x<10?Math.round(x*10)/10:Math.round(x)).toLocaleString('he-IL');
+$('dots').innerHTML='<i></i>'.repeat(2074);
+const P=[['יום לחימה מול איראן',1.6e9,'1.6 מיליארד ₪'],['עם כלביא',20e9,'20 מיליארד ₪'],['שאגת הארי',35e9,'35 מיליארד ₪'],['כל המלחמה',405e9,'405 מיליארד ₪']];
+const E=[[264000,'שנות עבודה של מורה','משרה מלאה, כ-22 אלף ₪ בחודש'],[2.33e6,'דירות ממוצעות','2.33 מיליון ₪ לדירה'],[1e9,'מגדלי אשפוז','כמו המגדל החדש בסורוקה, כמיליארד ₪'],[63.74e9/365,'ימים של מערכת הבריאות','תקציב משרד הבריאות, 2026']];
+$('chips').innerHTML=P.map((p,i)=>`<button class="mm-chip" id="c${i}" aria-pressed="false">${p[0]}</button>`).join('');
+const pick=i=>{P.forEach((_,j)=>$('c'+j).setAttribute('aria-pressed',j===i));$('amt').textContent=P[i][2];$('eq').innerHTML=E.map(e=>`<div class="mm-stat life"><span class="mm-num">${nf(P[i][1]/e[0])}</span><span class="mm-label">${e[1]}</span><span class="mm-note">${e[2]}</span></div>`).join('')};
+P.forEach((_,i)=>$('c'+i).onclick=()=>pick(i));pick(0);
+}</script></body></html>
