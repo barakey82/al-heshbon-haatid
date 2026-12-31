@@ -10,85 +10,306 @@
 <meta property="og:image" content="https://al-heshbon-haatid.netlify.app/share.png"><meta property="og:image:width" content="1200"><meta property="og:image:height" content="630"><meta name="twitter:card" content="summary_large_image">
 <link rel="stylesheet" href="./fonts/fonts.css">
 <style>
-:root{--ground:#0b0b0c;--paper:#171617;--ink:#efedec;--muted:#aaa6a5;--line:#3a3839;--line-strong:#7f7a7b;--war:#f0485a;--war-soft:#31141a;--life:#7db8ee;--life-soft:#122539;--grief:#d9d5d3;--grief-soft:#1f1d1e;--war-deep:#650e1e;--hostages:#ffd02e;--hostages-dim:#8f6f12;--doubt:#c9c4c2;--doubt-soft:#2a2829;color-scheme:dark;--space-1:4px;--space-2:8px;--space-3:12px;--space-4:16px;--space-5:24px;--space-6:48px;--radius-sm:2px;--radius-md:4px;--radius-pill:999px;--font-display:"Karantina","Assistant","Arial Hebrew",sans-serif;--font-body:"Assistant","Arial Hebrew","Segoe UI",system-ui,sans-serif}
-.mm{direction:rtl;font-family:var(--font-body);font-size:17px;line-height:1.55;color:var(--ink);background:var(--ground);padding:var(--space-4);margin:0}
-.mm *{box-sizing:border-box;min-width:0}
-.mm p,.mm h3,.mm ul{margin:0}
-.mm :focus-visible{outline:3px solid var(--ink);outline-offset:2px}
-.mm-num{font-family:var(--font-display);font-weight:700;font-size:48px;line-height:1;font-variant-numeric:tabular-nums}
-.mm-note{font-size:14px;line-height:1.45;color:var(--muted)}
-.mm-label{font-size:16px;font-weight:700;line-height:1.3}
-.mm-h{font-family:var(--font-display);font-size:36px;font-weight:700;line-height:1}
-.mm-grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(180px,1fr));gap:var(--space-3)}
-.mm-stat{display:grid;gap:var(--space-1);align-content:start;padding:var(--space-4);border-radius:var(--radius-md)}
-.mm-stat.war{background:var(--war-soft)}.mm-stat.war .mm-num{color:var(--war)}
-.mm-stat.life{background:var(--life-soft)}.mm-stat.life .mm-num{color:var(--life)}
-.mm-stat.grief{background:var(--grief-soft)}.mm-stat.grief .mm-num{color:var(--grief)}
-.mm-ticker{background:var(--paper);border:1px solid var(--line);border-radius:var(--radius-md);padding:var(--space-4);display:grid;gap:var(--space-1)}
-.mm-ticker .mm-num{font-size:72px;color:var(--war)}
-.mm-receipt{background:var(--paper);padding:20px var(--space-4) 32px;--t:10px;-webkit-mask:conic-gradient(from -45deg at bottom,#0000,#000 1deg 89deg,#0000 90deg) 50%/calc(2*var(--t)) 100%;mask:conic-gradient(from -45deg at bottom,#0000,#000 1deg 89deg,#0000 90deg) 50%/calc(2*var(--t)) 100%}
-.mm-receipt header{text-align:center;border-bottom:2px dashed var(--line);padding-bottom:var(--space-3);margin-bottom:var(--space-2)}
-.mm-row{display:flex;align-items:baseline;gap:var(--space-2);padding-block:5px}
-.mm-row i{flex:1;border-bottom:2px dotted var(--line);transform:translateY(-5px);min-width:14px}
-.mm-row b{white-space:nowrap;font-variant-numeric:tabular-nums}
-.mm-row small{display:block}
-.mm-total{display:flex;justify-content:space-between;align-items:baseline;border-top:2px dashed var(--line);margin-top:var(--space-3);padding-top:var(--space-3)}
-.mm-total .mm-num{font-size:36px;color:var(--war)}
-.mm-tag{display:inline-block;font-size:13px;font-weight:700;padding:1px 7px;border-radius:var(--radius-sm)}
-.mm-tag.source{background:var(--life-soft);color:var(--life)}.mm-tag.estimate{background:var(--doubt-soft);color:var(--doubt)}.mm-tag.unverified{background:var(--ground);color:var(--muted);border:1px solid var(--line-strong)}
-.mm-chips{display:flex;flex-wrap:wrap;gap:var(--space-2)}
-.mm-chip{font:600 16px/1.2 var(--font-body);min-height:44px;padding:8px 16px;border:1px solid var(--line-strong);border-radius:var(--radius-pill);background:var(--paper);color:var(--ink);cursor:pointer}
-.mm-chip:hover{border-color:var(--ink)}.mm-chip[aria-pressed=true]{background:var(--ink);color:var(--paper);border-color:var(--ink)}
-.mm-dots{display:flex;flex-wrap:wrap;gap:3px}.mm-dots i{width:6px;height:6px;border-radius:50%;background:var(--grief)}
-.mm-bars{display:grid;gap:10px}.mm-bar{display:grid;grid-template-columns:6em 1fr 4em;gap:10px;align-items:center}
-.mm-bar span{height:22px;background:var(--line);border-radius:var(--radius-sm);overflow:hidden}.mm-bar span i{display:block;height:100%;background:var(--ink)}.mm-bar.now span i{background:var(--war)}
-.mm-bar b{font-variant-numeric:tabular-nums}
-.mm-scenario{background:var(--paper);border:1px solid var(--line);border-radius:var(--radius-md);padding:var(--space-4);display:grid;gap:var(--space-4)}
-.mm-sides{display:grid;grid-template-columns:repeat(auto-fit,minmax(200px,1fr));gap:var(--space-4);background:var(--doubt-soft);border-radius:var(--radius-md);padding:var(--space-4)}
-.mm-event{display:grid;grid-template-columns:6.5em 1fr;gap:var(--space-3);padding-block:var(--space-3);border-bottom:1px solid var(--line)}
-
-html{scroll-behavior:smooth;scroll-padding-top:72px}body.mm{padding:0;overflow-x:clip}
-.in{max-width:1080px;margin:0 auto;padding-inline:16px}section{padding-block:64px}
-h1,h2{font-family:var(--font-display);font-weight:700;margin:0;text-wrap:balance}h2{font-size:clamp(40px,8vw,60px);line-height:1}
-.lede{font-size:19px;line-height:1.5;color:var(--muted);max-width:56ch;margin-top:12px!important}
-a{color:inherit}.mm-total{gap:12px}.mm-total .mm-num{text-align:left}.mm-num{overflow-wrap:normal}sup a{text-decoration:none;color:inherit;font-size:12px}.mm-grid{margin-top:24px}
-@media(prefers-reduced-motion:reduce){html{scroll-behavior:auto}}
-</style></head><body class="mm">
+/* One pool of beads builds everything. Black-grey-red is the price; blue is what it could have been. Single dark look by design. */
+:root{color-scheme:dark;--bg:#0b0b0c;--ink:#efedec;--muted:#aaa6a5;--line:#3a3839;--red:#f0485a;--blue:#7db8ee;
+--fd:"Karantina","Assistant","Arial Hebrew",sans-serif;--fb:"Assistant","Arial Hebrew","Segoe UI",system-ui,sans-serif}
+*{box-sizing:border-box;min-width:0}html,body{height:100%}
+body{margin:0;background:var(--bg);color:var(--ink);font:17px/1.5 var(--fb);overflow:hidden;-webkit-user-select:none;user-select:none}
+canvas{position:fixed;inset:0;width:100%;height:100%;touch-action:none;cursor:grab}canvas:active{cursor:grabbing}
+a{color:inherit}p{margin:0}button{font:inherit;color:inherit;cursor:pointer}
+:focus-visible{outline:3px solid var(--ink);outline-offset:3px}
+</style></head><body>
+<canvas id="c" aria-hidden="true"></canvas>
 <style>
-.hero{border-bottom:1px solid var(--line);padding-block:0 64px}
-nav{display:flex;gap:4px 20px;flex-wrap:wrap;padding-block:12px}nav a{color:var(--ink);text-decoration:none;font-weight:600;min-height:44px;display:flex;align-items:center}nav a:hover{text-decoration:underline}
-.hg{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,330px),1fr));gap:32px 48px;align-items:center;padding-top:24px}
-h1{font-size:clamp(88px,22vw,168px);line-height:.84}.hero p.sub{font-size:21px;line-height:1.45;margin-top:20px;max-width:34ch}
-.cta{display:inline-flex;align-items:center;min-height:48px;margin-top:24px;padding:8px 22px;background:var(--life);color:var(--ground);font-weight:700;text-decoration:none;border-radius:4px}
-.hero .mm-receipt{color:var(--ink)}
+header{position:fixed;inset-inline:0;top:0;z-index:3;display:flex;align-items:center;gap:10px;padding:8px 16px;pointer-events:none}header>*{pointer-events:auto}
+header b{font:700 28px/1 var(--fd);margin-inline-end:auto}
+.pill{min-height:44px;padding:6px 16px;border:1px solid #6d696a;border-radius:999px;background:var(--bg);font-weight:600;font-size:16px}.pill:hover{border-color:var(--ink)}
+#labels{position:fixed;inset:0;z-index:2;pointer-events:none;overflow:hidden}
+#labels>*{position:absolute;top:0;left:0;white-space:nowrap;font-weight:700;font-size:15px;line-height:1.2;text-align:center;text-shadow:0 0 6px #0b0b0c,0 0 3px #0b0b0c}
+#labels button{pointer-events:auto;min-height:44px;padding:4px 12px;background:none;border:0;text-decoration:underline;text-underline-offset:5px;text-decoration-thickness:1px;font-size:17px}
+#panel{position:fixed;z-index:2;inset-inline:0;bottom:0;padding:12px 16px 14px;max-height:54%;overflow:auto;pointer-events:none}#panel>*{pointer-events:auto}
+#ch{color:var(--muted);font-size:15px;font-weight:600}
+h1{font:700 clamp(36px,9.4vw,60px)/1 var(--fd);margin:2px 0 0;text-wrap:balance}h1.blue{color:var(--blue)}h1.red{color:var(--red)}
+#tx{margin-top:8px;max-width:52ch}#nt{margin-top:6px;font-size:14px;line-height:1.45;color:var(--muted);max-width:60ch}
+#sd{display:grid;grid-template-columns:1fr 1fr;gap:6px 16px;margin-top:8px;font-size:14px;line-height:1.4;border-top:1px solid var(--line);padding-top:8px;max-width:60ch}#sd b{display:block}
+#go{display:flex;gap:8px;margin-top:12px;align-items:center}
+#next{flex:1;max-width:300px;min-height:50px;border:0;border-radius:4px;background:var(--ink);color:#0b0b0c;font-weight:800;padding:6px 18px}#next.toblue{background:var(--blue)}
+#prev{min-height:50px;min-width:50px;border:1px solid #6d696a;border-radius:4px;background:var(--bg);font-weight:700}
+#bar{display:flex;gap:4px;margin-top:12px}#bar i{flex:1;height:3px;background:var(--line)}#bar i.on{background:var(--ink)}
+#skip,#more{min-height:50px;border:1px solid #6d696a;border-radius:4px;background:var(--bg);font-weight:700;padding:6px 16px}
+#more{display:block;width:100%;max-width:360px;margin-top:12px;text-align:start}#more:hover,#skip:hover,#prev:hover{border-color:var(--ink)}
+#deep{position:fixed;z-index:3;inset-inline:0;top:38%;bottom:0;overflow:auto;overscroll-behavior:contain;background:var(--bg);border-top:1px solid var(--line);padding:0 16px 40px;-webkit-user-select:text;user-select:text}
+#deep .top{position:sticky;top:0;background:var(--bg);display:flex;align-items:center;gap:12px;padding:10px 0;border-bottom:1px solid var(--line);z-index:1}
+#deep h2{font:700 32px/1 var(--fd);margin:0;margin-inline-end:auto}#deep h2:focus{outline:0}
+#deep section{padding:22px 0 24px;border-bottom:1px solid var(--line)}
+#deep h3{font:700 44px/1 var(--fd);margin:0 0 6px}#deep h3 small{font:600 18px/1.3 var(--fb);display:block;margin-top:4px}
+#deep p{max-width:60ch}#deep p+p{margin-top:8px}
+.src{font-size:14px;line-height:1.5;color:var(--muted)}#deep dl+.src,#deep p+.src{margin-top:12px}
+dl{margin:14px 0 0;display:grid;gap:12px}dl div{display:grid;grid-template-columns:1fr auto;gap:2px 12px;align-items:baseline}dt{font-size:16px}dd{margin:0;font:700 28px/1 var(--fd)}
+.beads{grid-column:1/-1;height:10px;background:radial-gradient(circle at 5px 5px,var(--c,#efedec) 3.6px,transparent 4.2px) 100% 0/10px 10px repeat-x}
+#deep ol{list-style:none;margin:0;padding:0}#deep li{display:grid;grid-template-columns:16px 1fr;gap:0 12px;padding:14px 0;border-bottom:1px solid var(--line)}
+#deep li i{width:12px;height:12px;border-radius:50%;margin-top:8px;background:var(--c)}#deep li b{display:block;font-size:15px;color:var(--muted);font-weight:600}
+@media(max-width:899px){#deep{border-radius:16px 16px 0 0}}
+@media(max-width:899px) and (max-height:700px){#panel{max-height:62%;padding-bottom:10px}h1{font-size:32px}#tx{font-size:16px;line-height:1.4;margin-top:4px}#nt{font-size:13px;margin-top:4px}#go,#more{margin-top:8px}#next,#prev,#skip,#more{min-height:44px}#bar{margin-top:8px}}
+@media(min-width:900px){#deep{inset-inline:0 auto;border-radius:0;width:46%;max-width:660px;top:64px;border-top:0;padding:0 40px 60px}}
+[hidden]{display:none!important}
+@media(min-width:900px){#panel{inset-inline:0 auto;width:40%;max-width:560px;top:64px;bottom:0;max-height:none;padding:0 40px;display:flex;flex-direction:column;justify-content:center}h1{font-size:68px}#tx{font-size:19px}}
+@media(max-height:620px) and (max-width:899px){h1{font-size:32px}#nt{font-size:13px}}
 </style>
-<header class="hero"><div class="in"><nav aria-label="ניווט"><a href="#human">המחיר האנושי</a><a href="#instead">מה ויתרנו</a><a href="#whatif">מה אם?</a><a href="#debt">החוב</a><a href="./points/">הפסד בנקודות</a><a href="./data/">כל הנתונים</a></nav>
-<div class="hg"><div><h1>על חשבון<br><span style="color:var(--life)">העתיד</span></h1><p class="sub">מחיר המלחמה: בחיים, בכסף ובשנים שיבואו.</p><a class="cta" href="./points/">הפסד בנקודות: געו במחיר</a></div>
-<div class="mm-receipt"><header><h3 class="mm-h">חשבון לאומי</h3><p class="mm-note">הערכת בנק ישראל, אוקטובר 2023 עד אפריל 2026<sup><a href="#s1">[1]</a></sup></p></header><div class="mm-row"><div>ביטחון</div><i></i><b>294 מיליארד ₪</b></div><div class="mm-row"><div>הוצאות אזרחיות</div><i></i><b>58 מיליארד ₪</b></div><div class="mm-row"><div>קרן הפיצויים</div><i></i><b>39 מיליארד ₪</b></div><div class="mm-row"><div>ריבית</div><i></i><b>14 מיליארד ₪</b></div><div class="mm-total"><span class="mm-h">סה"כ</span><span class="mm-num">405 מיליארד ₪</span></div><div class="mm-row"><div>חלקו של כל תושב, כולל תינוקות</div><i></i><b>כ-40,100 ₪</b></div></div></div></div></header>
-<main>
-<section id="human" style="background:var(--grief-soft)"><div class="in"><h2>את זה אי אפשר לתמחר</h2><p class="lede">2,074 בני אדם נהרגו בצד הישראלי: 1,053 אנשי כוחות הביטחון, 936 אזרחים ו-85 זרים.<sup><a href="#s2">[2]</a></sup> כל נקודה היא אדם.</p>
-<div class="mm-dots" id="dots" role="img" aria-label="2,074 נקודות, אחת לכל הרוג" style="margin-top:24px"></div>
-<div class="mm-grid"><div class="mm-stat grief" style="padding-inline:0"><span class="mm-num">1,216</span><span class="mm-label">ילדים שהתייתמו</span><span class="mm-note">נובמבר 2026<sup><a href="#s2">[2]</a></sup></span></div><div class="mm-stat grief" style="padding-inline:0"><span class="mm-num">7,150+</span><span class="mm-label">בני משפחה שכולים חדשים</span><span class="mm-note">הורים, אלמנות, יתומים ואחים<sup><a href="#s6">[6]</a></sup></span></div><div class="mm-stat grief" style="padding-inline:0"><span class="mm-num">75,000</span><span class="mm-label">הרוגים ברצועת עזה</span><span class="mm-note">לפי משרד הבריאות שבשליטת חמאס. לא מבחין בין לוחמים לאזרחים<sup><a href="#s3">[3]</a></sup></span></div></div></div></section>
-<section id="instead"><div class="in"><h2>על מה ויתרנו</h2><p class="lede">בחרו חלק מהחשבון וראו מה הוא שווה בחיים האזרחיים.</p>
-<div class="mm-chips" id="chips" role="group" aria-label="בחירת סכום" style="margin-top:24px"></div><p style="margin-top:20px"><span class="mm-num" id="amt" style="color:var(--war);font-size:64px"></span></p><div class="mm-grid" id="eq"></div></div></section>
-<style>.sc{list-style:none;padding:0;margin:24px 0 0!important}.sc li{display:grid;grid-template-columns:2fr 1.3fr 1.3fr;gap:4px 16px;padding-block:14px;border-top:1px solid var(--line);align-items:baseline}.sc .g{color:var(--grief);font-weight:700}.sc .l{color:var(--life);font-weight:700}@media(max-width:600px){.sc li{grid-template-columns:1fr 1fr}.sc .mm-label{grid-column:1/-1}}</style>
-<section id="whatif" style="background:var(--paper)"><div class="in"><h2>ומה אם?</h2><p class="lede">חמש נקודות שבהן אפשר היה לבחור אחרת. ליד כל אחת: מי שנהרגו מאז, וההוצאה הישירה, לפי אומדן שלנו או לפי פרסומים. ההרוגים בעזה, באיראן ובלבנון מופיעים בעמוד המלא.</p>
-<ul class="sc"><li><span class="mm-label">ההפוגה של נובמבר 2023 נמשכת</span><span class="g">כ-400 חיילים</span><span class="l">100–170 מיליארד ₪</span></li><li><span class="mm-label">מתווה ביידן מתקבל, יוני 2024</span><span class="g">כ-180 חיילים</span><span class="l">60–120 מיליארד ₪</span></li><li><span class="mm-label">הפסקת האש של ינואר 2025 לא קורסת</span><span class="g">כ-65 חיילים</span><span class="l">30–50 מיליארד ₪</span></li><li><span class="mm-label">בלי עם כלביא, יוני 2025</span><span class="g">כ-30 הרוגים בישראל</span><span class="l">כ-20 מיליארד ₪</span></li><li><span class="mm-label">בלי שאגת הארי, 2026</span><span class="g">72–84 הרוגים ישראלים</span><span class="l">35–47 מיליארד ₪</span></li></ul>
-<div class="mm-sides" style="margin-top:24px"><div><p class="mm-label">מי שתומכים בהחלטות שהתקבלו</p><p>הלחץ הצבאי הביא את העסקאות, פגע בחמאס ובחיזבאללה ועיכב את תוכנית הגרעין של איראן.</p></div><div><p class="mm-label">מי שמבקרים אותן</p><p>אפשר היה להגיע לתנאים דומים מוקדם יותר, והאיום האיראני לא הוסר.</p></div></div>
-<p style="margin-top:20px"><a href="./data/#whatif">כל התרחישים, עם המקורות והטיעונים המלאים</a></p></div></section>
-<section id="debt" style="background:var(--war-deep);color:var(--ink)"><div class="in"><style>#debt .lede,#debt .mm-note{color:inherit;opacity:.82}.big{font:700 clamp(64px,17vw,132px)/.9 var(--font-display);margin-top:28px!important}.kids{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,280px),1fr));gap:32px;margin-top:36px}#debt .mm-bar{grid-template-columns:5.5em 1fr 4em}#debt .mm-bar span{background:color-mix(in srgb,currentColor 18%,transparent)}#debt .mm-bar span i{background:currentColor}</style>
-<h2>החשבון עובר הלאה</h2><p class="lede">חלק גדול מהמלחמה מומן בהלוואות. מי שנולדו ב-2023 יהיו בני 25 ב-2048, ועדיין ישלמו עליהן ריבית.</p>
-<p class="big">160–200 מיליארד ₪</p><p class="mm-label">ריבית במשך 25 שנה על תוספת החוב מהמלחמה</p><p class="mm-note">אומדן שלנו: תוספת חוב של כ-160 מיליארד ₪, ריבית של 4%–5%, בלי פירעון ובלי ריבית דריבית.</p>
-<div class="kids"><div><p class="mm-label" style="margin-bottom:12px">החוב הממשלתי, אחוז מהתוצר<sup><a href="#s5">[5]</a></sup></p><div class="mm-bars"><div class="mm-bar">2022<span><i style="width:60.5%"></i></span><b>60.5%</b></div><div class="mm-bar">2025<span><i style="width:67.8%"></i></span><b>67.8%</b></div><div class="mm-bar">2026 תחזית<span><i style="width:68%"></i></span><b>68%</b></div></div><p class="mm-note" style="margin-top:8px">הסקאלה: 0% עד 100%.</p></div>
-<div><p class="mm-label" style="margin-bottom:12px">תקציב 2026, מיליארדי ₪<sup><a href="#s4">[4]</a></sup></p><div class="mm-bars"><div class="mm-bar">ריבית<span><i style="width:90.1%"></i></span><b>63.05</b></div><div class="mm-bar">בריאות<span><i style="width:91.1%"></i></span><b>63.74</b></div></div><p class="mm-note" style="margin-top:8px">הסקאלה: 0 עד 70. הריבית היא על כל חוב המדינה, גם מלפני המלחמה.</p></div></div></div></section>
-</main>
-<footer><div class="in" style="padding-block:48px"><h2 style="font-size:40px">מאיפה המספרים</h2><ol class="mm-note" style="padding-inline-start:22px"><li id="s1" style="padding-block:3px"><a style="color:var(--ink)" href="https://www.globes.co.il/news/article.aspx?did=1001558609">גלובס: בנק ישראל, 405 מיליארד ₪</a></li><li id="s2" style="padding-block:3px"><a style="color:var(--ink)" href="https://www.gov.il/BlobFolder/reports/merkaz2026/he/%D7%A9%D7%9C%D7%95%D7%A9%20%D7%A9%D7%A0%D7%99%D7%9D%20%D7%9C%D7%9E%D7%9C%D7%97%D7%9E%D7%94%20-%20%D7%A8%D7%99%D7%9B%D7%95%D7%96%20%D7%A0%D7%AA%D7%95%D7%A0%D7%99%20%D7%9E%D7%99%D7%93%D7%A2%20%D7%95%D7%99%D7%93%D7%A2%20-%20%D7%93%D7%A6%D7%9E%D7%91%D7%A8%202026.pdf">מרכז המידע הממשלתי: שלוש שנים למלחמה, דצמבר 2026</a></li><li id="s3" style="padding-block:3px"><a style="color:var(--ink)" href="https://www.washingtonpost.com/world/2026/12/29/gaza-death-toll-passes-75000-health-ministry-says/">Washington Post: 75,000 הרוגים בעזה</a></li><li id="s4" style="padding-block:3px"><a style="color:var(--ink)" href="https://www.bizportal.co.il/guides/news/article/20041286">ביזפורטל: תשלומי הריבית ב-2026</a></li><li id="s5" style="padding-block:3px"><a style="color:var(--ink)" href="https://www.idi.org.il/articles/67855">המכון הישראלי לדמוקרטיה: אתגרי תקציב 2027</a></li><li id="s6" style="padding-block:3px"><a style="color:var(--ink)" href="https://www.maariv.co.il/news/military/article-1373210">מעריב: 1,318 חללי מערכות ישראל ומשפחות השכול</a></li><li id="s7" style="padding-block:3px"><a style="color:var(--ink)" href="https://www.themarker.com/allnews/2026-01-27/ty-article/0000019c-0099-d39f-a5be-3bbd8cad0000">TheMarker: עם כלביא עלה 20 מיליארד ₪</a></li><li id="s8" style="padding-block:3px"><a style="color:var(--ink)" href="https://www.calcalistech.com/ctechnews/article/b1ecvay5we">Calcalist: יום לחימה מול איראן</a></li></ol><p class="mm-note">הנתונים נכונים ל-29 בדצמבר 2026. טווחי העלות בתרחישי העסקאות הם אומדן גס שלנו; השיטה מפורטת <a style="color:var(--ink)" href="./data/#sources">באינפוגרפיקה המלאה</a>.</p></div></footer>
-<script>{
-const $=i=>document.getElementById(i),nf=x=>x>=1e6?(Math.round(x/1e5)/10).toLocaleString('he-IL')+' מיליון':(x<10?Math.round(x*10)/10:Math.round(x)).toLocaleString('he-IL');
-$('dots').innerHTML='<i></i>'.repeat(2074);
-const P=[['יום לחימה מול איראן',1.6e9,'1.6 מיליארד ₪'],['עם כלביא',20e9,'20 מיליארד ₪'],['שאגת הארי',35e9,'35 מיליארד ₪'],['כל המלחמה',405e9,'405 מיליארד ₪']];
-const E=[[264000,'שנות עבודה של מורה','משרה מלאה, כ-22 אלף ₪ בחודש'],[2.33e6,'דירות ממוצעות','2.33 מיליון ₪ לדירה'],[1e9,'מגדלי אשפוז','כמו המגדל החדש בסורוקה, כמיליארד ₪'],[63.74e9/365,'ימים של מערכת הבריאות','תקציב משרד הבריאות, 2026']];
-$('chips').innerHTML=P.map((p,i)=>`<button class="mm-chip" id="c${i}" aria-pressed="false">${p[0]}</button>`).join('');
-const pick=i=>{P.forEach((_,j)=>$('c'+j).setAttribute('aria-pressed',j===i));$('amt').textContent=P[i][2];$('eq').innerHTML=E.map(e=>`<div class="mm-stat life"><span class="mm-num">${nf(P[i][1]/e[0])}</span><span class="mm-label">${e[1]}</span><span class="mm-note">${e[2]}</span></div>`).join('')};
-P.forEach((_,i)=>$('c'+i).onclick=()=>pick(i));pick(0);
-}</script></body></html>
+<header><b>על חשבון העתיד</b><button class="pill" id="map" type="button">מפה</button></header>
+<div id="labels"></div>
+<main id="panel"><div id="ch">הפסד בנקודות</div><h1 id="hd">הכול עשוי מאותן נקודות</h1>
+<p id="tx">גררו אצבע או עכבר על הנקודות והן יזוזו. הקישו על צורה והיא תתפרק ותהפוך לדבר אחר.</p>
+<div id="sd" hidden></div><p id="nt"></p>
+<div id="go"><button id="next" type="button">להתחיל</button><button id="prev" type="button" aria-label="הקודם" hidden>חזרה</button><button id="skip" type="button" hidden></button></div>
+<button id="more" type="button" hidden></button>
+<div id="bar" aria-hidden="true"></div></main>
+<div id="deep" role="region" aria-labelledby="dh" hidden><div class="top"><h2 id="dh" tabindex="-1"></h2><button class="pill" id="shut" type="button">חזרה לנקודות</button></div><div id="db"></div></div>
+<script>
+{
+const $=i=>document.getElementById(i),PI=Math.PI,TAU=PI*2,{sin,cos,sqrt,abs,min,max,floor,round,hypot}=Math;
+const hex=h=>[1,3,5].map(i=>parseInt(h.slice(i,i+2),16)/255);
+const W=hex('#f1eeec'),G=hex('#a19d9d'),D=hex('#5b5758'),K=hex('#363334'),R=hex('#e0203a'),RD=hex('#8a1324'),B=hex('#58a6ea'),BL=hex('#bfe0fa'),BD=hex('#2a65a3'),Y=hex('#ffd02e'),YD=hex('#6e5410');
+const small=matchMedia('(max-width:899px)').matches,N=(small&&(navigator.hardwareConcurrency||4)<=4)?10000:16000;
+let seed=7;const rnd=()=>{seed=(seed*16807)%2147483647;return seed/2147483647};
+const mix=(a,b,t)=>a.map((x,i)=>x+(b[i]-x)*t);
+
+/* ---------- geometry: evenly spread beads over simple surfaces ---------- */
+const lathe=(pts,c)=>pts.slice(1).map((q,i)=>{const p=pts[i],l=hypot(q[0]-p[0],q[1]-p[1]);return{a:PI*(p[0]+q[0])*l+1e-5,c,f:(u,v)=>{const s=p[0]+q[0]<1e-6?v:(abs(p[0]-q[0])<1e-6?v:(sqrt(p[0]**2+(q[0]**2-p[0]**2)*v)-p[0])/(q[0]-p[0])),r=p[0]+(q[0]-p[0])*s;return[r*cos(TAU*u),p[1]+(q[1]-p[1])*s,r*sin(TAU*u)]}}});
+const quad=(o,a,b,c)=>({a:hypot(a[1]*b[2]-a[2]*b[1],a[2]*b[0]-a[0]*b[2],a[0]*b[1]-a[1]*b[0]),c,f:(u,v)=>[0,1,2].map(i=>o[i]+a[i]*u+b[i]*v)});
+const tri=(p,q,r,c)=>{const o=quad(p,q.map((x,i)=>x-p[i]),r.map((x,i)=>x-p[i]),c);return{a:o.a/2,c,f:(u,v)=>u+v>1?o.f(1-u,1-v):o.f(u,v)}};
+const box=(x,y,z,w,h,d,c)=>[quad([x-w/2,y,z+d/2],[w,0,0],[0,h,0],c),quad([x-w/2,y,z-d/2],[w,0,0],[0,h,0],c),quad([x-w/2,y,z-d/2],[0,0,d],[0,h,0],c),quad([x+w/2,y,z-d/2],[0,0,d],[0,h,0],c),quad([x-w/2,y+h,z-d/2],[w,0,0],[0,0,d],c)];
+const ball=(x,y,z,a,b,d,c)=>({a:4*PI*((a*b+b*d+a*d)/3),c,f:(u,v)=>{const t=2*v-1,r=sqrt(1-t*t);return[x+a*r*cos(TAU*u),y+b*t,z+d*r*sin(TAU*u)]}});
+const tube=(p,q,r,c,r2=r)=>{const d=q.map((x,i)=>x-p[i]),l=hypot(...d),e=d.map(x=>x/l),h=abs(e[1])<.9?[0,1,0]:[1,0,0],
+ s=[e[1]*h[2]-e[2]*h[1],e[2]*h[0]-e[0]*h[2],e[0]*h[1]-e[1]*h[0]],m=hypot(...s),a=s.map(x=>x/m),b=[e[1]*a[2]-e[2]*a[1],e[2]*a[0]-e[0]*a[2],e[0]*a[1]-e[1]*a[0]];
+ return{a:PI*(r+r2)*l,c,f:(u,v)=>{const w=r+(r2-r)*v;return[0,1,2].map(i=>p[i]+d[i]*v+(a[i]*cos(TAU*u)+b[i]*sin(TAU*u))*w)}}};
+const tr=(ps,g)=>ps.flat(9).map(p=>({...p,f:(u,v,i,m)=>g(p.f(u,v,i,m))}));
+const rz=a=>([x,y,z])=>[x*cos(a)-y*sin(a),x*sin(a)+y*cos(a),z],rx=a=>([x,y,z])=>[x,y*cos(a)-z*sin(a),y*sin(a)+z*cos(a)],ry=a=>([x,y,z])=>[x*cos(a)+z*sin(a),y,z*cos(a)-x*sin(a)];
+const mv=(x,y,z,s=1)=>p=>[p[0]*s+x,p[1]*s+y,p[2]*s+z];
+const mesh=(parts,dot=1)=>n=>{parts=parts.flat(9);const o=blank(n),T=parts.reduce((s,p)=>s+p.a*(p.w||1),0);let k=0,acc=0;
+ parts.forEach((p,j)=>{acc+=p.a*(p.w||1);const e=j===parts.length-1?n:round(acc/T*n),m=e-k;for(let i=0;k<e;i++,k++){const u=(i*.7548776662+.13)%1,v=(i*.569840291+.41)%1,q=p.f(u,v,i,m);put(o,k,q,typeof p.c==='function'?p.c(q,u,v):p.c,dot)}});return o};
+const blank=n=>({p:new Float32Array(n*3),c:new Float32Array(n*3),s:new Float32Array(n)});
+const put=(o,i,q,c,s)=>{o.p.set(q,i*3);o.c.set(c,i*3);o.s[i]=s};
+/* exact counts: one bead per person, the rest vanish */
+const exact=(cnt,f)=>n=>{const o=blank(n);for(let i=0;i<n;i++){if(i<cnt){const[q,c,s]=f(i);put(o,i,q,c,s)}else put(o,i,[(rnd()-.5)*2.6,(rnd()-.5)*2,(rnd()-.5)*2],D,0)}return o};
+/* text drawn with beads */
+const cv=document.createElement('canvas');
+const text=(lines,{w=3.1,h=2.3,y=0,dot=1,depth=.16}={})=>n=>{const X=cv.getContext('2d',{willReadFrequently:true}),F=l=>`700 ${l.z||100}px Karantina, Assistant, "Arial Hebrew", sans-serif`;
+ cv.width=1400;let H=0,Wd=1;lines.forEach(l=>{X.font=F(l);l._w=X.measureText(l.t).width;l._h=(l.z||100)*.84;H+=l._h;Wd=max(Wd,l._w)});const sc=min(1380/Wd,1000/H);cv.height=H*sc+20;
+ const pts=[];X.direction='rtl';X.textAlign='center';X.textBaseline='alphabetic';X.fillStyle='#fff';let cy=10;lines.forEach(l=>{X.font=F({z:(l.z||100)*sc});cy+=l._h*sc;l._y=cy;X.fillText(l.t,700,cy-l._h*sc*.1)});
+ const im=X.getImageData(0,0,1400,cv.height).data;let area=0;for(let i=3;i<im.length;i+=4)if(im[i]>127)area++;const st=max(1.5,sqrt(area*3/n));
+ for(let z=0;z<3;z++)for(let yy=z*st/3;yy<cv.height;yy+=st)for(let xx=z*st/3;xx<1400;xx+=st)if(im[((yy|0)*1400+(xx|0))*4+3]>127)pts.push([xx,yy,z]);
+ const S=min(w/(Wd*sc),h/(H*sc)),o=blank(n);for(let i=0;i<n;i++){const q=pts[pts.length>n?floor(i*pts.length/n):i%pts.length]||[700,10,0],l=lines.find(l=>q[1]<=l._y)||lines[lines.length-1];
+ put(o,i,[(q[0]-700)*S,(cv.height/2-q[1])*S+y,(q[2]-1)*-depth],q[2]?mix(l.c,K,.55):l.c,dot)}return o};
+const join=(a,b,k)=>n=>{const m=min(k,n),x=a(m),y=b(n-m),o=blank(n);for(const q of['p','c']){o[q].set(x[q]);o[q].set(y[q],m*3)}o.s.set(x.s);o.s.set(y.s,m);return o};
+const place=(f,x,y,z,s,d=1)=>n=>{const o=f(n);for(let i=0;i<n;i++){o.p[i*3]=o.p[i*3]*s+x;o.p[i*3+1]=o.p[i*3+1]*s+y;o.p[i*3+2]=o.p[i*3+2]*s+z;o.s[i]*=d}return o};
+
+/* ---------- the things ---------- */
+const bomb=()=>{const b=[lathe([[0,1.5],[.08,1.42],[.2,1.15],[.29,.8],[.32,.45]],R),lathe([[.32,.45],[.32,.3]],W),lathe([[.32,.3],[.32,-.45]],G),lathe([[.32,-.45],[.24,-.85],[.17,-1.1],[.17,-1.4],[0,-1.4]],D)];
+ for(let i=0;i<4;i++)b.push(tr([quad([.16,-.85,0],[.42,-.22,0],[0,-.5,0],RD),quad([.3,.4,.012],[.09,-.05,0],[0,-.75,0],D)],ry(i*PI/2+.5)));return mesh(tr(b,p=>rz(2.55)(p)))};
+const jet=()=>{const f=[tr([lathe([[0,1.6],[.06,1.35],[.15,1],[.2,.4],[.21,-.6],[.16,-1.15],[.12,-1.2],[0,-1.2]],G)],([x,y,z])=>[x*1.25,y,z*.75]),ball(0,.72,.13,.1,.34,.11,R)];
+ for(const s of[1,-1]){f.push(tri([.2*s,.5,0],[1.15*s,-.45,0],[.2*s,-.6,0],W),tri([1.15*s,-.45,0],[1.15*s,-.62,0],[.2*s,-.6,0],W),tri([.18*s,.95,.03],[.32*s,.45,.03],[.18*s,.3,.03],D),tri([.14*s,-.75,0],[.62*s,-1.28,0],[.14*s,-1.22,0],G),tri([.16*s,-.55,.05],[.3*s,-1.15,.5],[.2*s,-1.05,.05],RD),tri([.16*s,-.55,.05],[.27*s,-.9,.5],[.3*s,-1.15,.5],RD))}
+ f.push({a:.55,c:q=>mix(R,K,min(1,(-1.2-q[1])/.45)),f:(u,v)=>{const r=.1*(1-v*.8);return[r*cos(TAU*u),-1.2-v*.45,r*sin(TAU*u)]}});return mesh(tr(f,p=>rz(-.75)(rx(-.75)(p))))};
+const rocket=()=>{const f=[lathe([[0,1.35],[.07,1.12],[.12,.85]],R),lathe([[.12,.85],[.12,.1]],W),lathe([[.12,.1],[.2,-.02],[.2,-.75],[.15,-.85]],G)];for(let i=0;i<4;i++)f.push(tr([tri([.2,-.35,0],[.48,-.85,0],[.2,-.8,0],RD),tri([.12,.6,0],[.27,.35,0],[.12,.32,0],D)],ry(i*PI/2+.4)));
+ f.push({a:2,c:q=>mix(R,K,min(1,(-.85-q[1])/.75)),f:(u,v,i)=>{const r=(.1+v*.32)*sqrt((i*.381966)%1);return[r*cos(TAU*u),-.85-v*.75,r*sin(TAU*u)]}});return mesh(tr(f,rz(-.35)))};
+const ship=()=>{const hw=x=>.3*sqrt(max(0,1-max(0,(x-.2)/1.4)**2))*(x<-1.4?.85:1),dk=x=>-.18+.16*max(0,x)**2*.6;const f=[];for(const s of[1,-1])f.push({a:1.9,c:q=>q[1]<-.45?RD:G,f:(u,v)=>{const x=-1.5+3.05*u,k=.45+.55*v;return[x,-.62+(dk(x)+.62)*v,s*hw(x)*k]}});
+ f.push({a:1.3,c:D,f:(u,v)=>{const x=-1.5+3.05*u;return[x,dk(x),(2*v-1)*hw(x)]}},box(-.05,-.17,0,.95,.26,.42,W),box(.1,.09,0,.55,.24,.34,G),box(.02,.33,0,.24,.3,.22,W),lathe([[.04,.63],[.015,1.05]],R),box(-1,-.17,0,.6,.2,.4,D),ball(.95,-.06,0,.13,.12,.12,R),tube([1,-.03,0],[1.35,.06,0],.022,R));
+ f.push({a:1.6,c:K,f:(u,v)=>{const x=-1.65+3.3*u,z=-.8+1.6*v;return[x,-.6+.035*sin(x*7+z*5),z]}});return mesh(tr(f,ry(-.45)))};
+const person=(x,y,z,h,c,c2=c)=>[ball(x,y+h*.88,z,h*.1,h*.12,h*.1,c2),tr([lathe([[0,h*.75],[h*.1,h*.74],[h*.16,h*.68],[h*.13,h*.42],[h*.12,h*.3],[h*.11,0]],c)],([a,b,d])=>[a+x,b+y,d*.65+z])];
+const crowd=()=>{const f=[];for(let i=0;i<60;i++){const r=floor(i/10),q=i%10;f.push(person((q-4.5)*.27+(r%2)*.1,-.85+r*.02,.95-r*.38,.78,i%5?D:G,i%3?RD:R))}return mesh(f,.9)};
+const board=(s)=>[quad([-1.45*s,-.05,-.35],[1.75*s,0,0],[0,1.15,0],q=>BD),tube([-1.45*s,-.05,-.35],[.3*s,-.05,-.35],.025,BL),tube([-1.45*s,1.1,-.35],[.3*s,1.1,-.35],.025,BL),...[0,1,2,3].map(i=>({...tube([-1.25*s,.9-i*.22,-.33],[(.05-(i%2)*.5)*s,.9-i*.22,-.33],.016,BL),w:2}))];
+const teacher=()=>mesh([board(1),person(.85,-1.2,.05,2.25,B,BL),tube([.62,.35,.1],[.12,.62,-.1],.06,B,.04),tube([.12,.62,-.1],[-.2,.72,-.25],.018,W)]);
+const klass=()=>{const f=[board(1),person(.75,-.75,-.1,1.7,B,BL),tube([.58,.42,0],[.15,.6,-.15],.045,B,.03)];for(let i=0;i<12;i++)f.push(person(-1.2+(i%6)*.46,-1.15+(i<6?.1:0),i<6?.55:1.1,.62,i%2?B:BD,BL));return mesh(f)};
+const book=()=>{const f=[];for(const s of[1,-1])for(let k=0;k<3;k++)f.push({a:k?.7:2.6,c:(q,u,v)=>k?BD:(u>.1&&u<.88&&v>.1&&v<.9&&(v*11)%1<.42?W:B),f:(u,v)=>[s*(.03+u*1.35),.34*sin(PI*min(1,u*1.15))*(1-.25*u)-k*.07-.15,(v-.5)*1.8]});return mesh(tr(f,rx(.95)))};
+const houseP=(x,y,z,s,c=B)=>tr([box(0,0,0,1,.75,.8,(q)=>q[2]>.39&&abs(q[0])<.11&&q[1]<.42?BD:(q[2]>.39&&abs(abs(q[0])-.32)<.1&&abs(q[1]-.45)<.1?W:c)),quad([-.58,.7,.46],[1.16,0,0],[0,.45,-.46],BL),quad([-.58,.7,-.46],[1.16,0,0],[0,.45,.46],BD),tri([-.5,.75,.4],[-.5,.75,-.4],[-.5,1.13,0],c),tri([.5,.75,.4],[.5,.75,-.4],[.5,1.13,0],c),box(.28,.9,-.12,.13,.36,.13,c)],mv(x,y,z,s));
+const house=()=>mesh([houseP(0,-1.05,0,1.75),{a:2,c:BD,f:(u,v)=>{const r=1.5*sqrt(v);return[r*cos(TAU*u),-1.07,r*.75*sin(TAU*u)]}}]);
+const hood=()=>{const f=[];for(let i=0;i<193;i++){const q=i%16,r=floor(i/16);f.push(tr([box(0,0,0,.13,.1,.11,i%4?B:BL),quad([-.075,.1,.065],[.15,0,0],[0,.07,-.065],i%3?BD:W),quad([-.075,.1,-.065],[.15,0,0],[0,.07,.065],BD)],mv((q-7.5)*.172,-.15,(r-5.8)*.2)))}return mesh(f,.85)};
+const tower=(x,h,H,c1,c2)=>[quad([x-.42,-1.2,.32],[.84,0,0],[0,h,0],q=>((q[0]-x+.42)/.14%1)>.38&&((q[1]+1.2)/.15%1)>.45?c2:c1),quad([x-.42,-1.2,-.32],[.84,0,0],[0,h,0],BD),quad([x-.42,-1.2,-.32],[0,0,.64],[0,h,0],BD),quad([x+.42,-1.2,-.32],[0,0,.64],[0,h,0],c1),quad([x-.42,-1.2+h,-.32],[.84,0,0],[0,0,.64],BL)];
+const hosp=()=>mesh([tower(-.6,2.05,2.05,B,W),box(-.6,.86,.02,.13,.5,.1,W),box(-.6,1.05,.02,.42,.13,.1,W),tower(.62,1.1,2.05,BD,B),...[-.38,.38].flatMap(a=>[-.3,.3].map(z=>tube([.62+a,-.1,z],[.62+a,.85,z],.014,D))),{a:1.2,c:K,f:(u,v)=>[-1.5+3*u,-1.21,-.7+1.4*v]}]);
+const gear=()=>{const r=t=>sin(9*t)>.1?1.15:.93,f=[];for(const z of[.16,-.16])f.push({a:2.4,c:z>0?G:D,f:(u,v)=>{const t=TAU*u,q=.42+(r(t)-.42)*sqrt(v);return[q*cos(t),q*sin(t),z]}});f.push({a:2.2,c:W,f:(u,v)=>{const t=TAU*u,q=r(t);return[q*cos(t),q*sin(t),-.16+.32*v]}},{a:.8,c:R,f:(u,v)=>[.42*cos(TAU*u),.42*sin(TAU*u),-.16+.32*v]},tr([quad([-1.35,-.05,.24],[2.7,0,0],[0,.1,0],R)],rz(-.75)));return mesh(f)};
+const heart=()=>mesh([{a:1,c:(q)=>abs(q[1]-.1-pulse(q[0]))<.05&&q[2]>0?W:q[2]>0?B:BD,f:(u,v,i)=>{const t=TAU*u,s=sqrt(v),x=16*sin(t)**3,y=13*cos(t)-5*cos(2*t)-2*cos(3*t)-cos(4*t);return[x*s*.077,(y*s+1.5)*.077,(i%2?1:-1)*.5*sqrt(1-s*s*.98)]}}]);
+const pulse=x=>{const a=abs(x);return a>.45?0:x<-.2?(x+.45)*1.2:x<.12?.3-(x+.2)*2.4:x<.3?-.47+(x-.12)*3.2:.1-(x-.3)*.7};
+const cols=(a,mx,H=2.1)=>mesh(a.map(([v,c],i)=>{const x=((a.length-1)/2-i)*(3/a.length),h=v/mx*H,r=min(.36,1.15/a.length);return tr([{a:TAU*r*h,c:(q)=>((q[1]+1.1)*14%1)<.5?c:mix(c,K,.45),f:(u,v)=>[r*cos(TAU*u),v*h-1.1,r*sin(TAU*u)]},{a:PI*r*r,c:mix(c,W,.45),f:(u,v)=>[r*sqrt(v)*cos(TAU*u),h-1.1,r*sqrt(v)*sin(TAU*u)]}],mv(x,0,0))}));
+const ring=()=>mesh([{a:.914,c:(q)=>q[2]>.1?W:G,f:(u,v)=>{const t=PI/2+TAU*(.043+.914*u),r=.95+.26*cos(TAU*v);return[r*cos(t),r*sin(t),.26*sin(TAU*v)]}},{a:.086,w:1.4,c:R,f:(u,v)=>{const t=PI/2+TAU*.086*(u-.5),r=.95+.26*cos(TAU*v);return[r*cos(t),r*sin(t)+.3,.26*sin(TAU*v)]}}]);
+const spiral=(cnt,rad,c,dot,bow=.25)=>exact(cnt,i=>{const r=rad*sqrt((i+.5)/cnt),t=i*2.399963;return[[r*cos(t),r*sin(t)*.82,bow*cos(r/rad*PI/2)*2-.3],c(i,r/rad),dot]});
+const ribbon=()=>exact(255,i=>{const t=(i%85)/84,e=floor(i/85)-1,a=-2.35+t*4.7+PI/2;let x,y;if(t<.22){const k=t/.22;x=.62-1.0*k;y=-1.25+1.15*k}else if(t>.78){const k=(1-t)/.22;x=-.62+1.0*k;y=-1.25+1.15*k}else{const k=(t-.22)/.56*PI;x=-.38*cos(k)*1.35*(1);y=-.1+1.2*sin(k)}return[[x+e*.13,y+e*.02,e*.06+(t>.5?.12:-.12)],i<168?Y:YD,3.4]});
+const child=()=>{const f=mesh([ball(0,.72,0,.34,.38,.32,W),tr([lathe([[0,.36],[.2,.34],[.32,.2],[.3,-.3],[.42,-.5]],W)],([x,y,z])=>[x,y,z*.65]),tube([-.17,-.5,0],[-.17,-1.2,0],.12,G),tube([.17,-.5,0],[.17,-1.2,0],.12,G),tube([.3,.2,0],[.62,-.3,.05],.08,G),tube([-.3,.2,0],[-.95,.35,.05],.08,G,.07)])(1216);return exact(1216,i=>[[f.p[i*3],f.p[i*3+1],f.p[i*3+2]],[f.c[i*3],f.c[i*3+1],f.c[i*3+2]],2])};
+const ripples=()=>exact(7150,i=>{const t=sqrt((i+.5)/7150),a=i*2.399963,r=t*1.55;return[[r*cos(a),.16*cos(r*13)*(1-t*.6),r*sin(a)],mix(W,D,(1-cos(r*13))/2*.85),1.15]});
+const bust=()=>exact(3100,i=>{const h=i<1953,u=(i*.7548776662)%1,v=(i*.569840291)%1,r=h?Math.cbrt((i*.3819)%1):1,t=2*v-1,s=sqrt(1-t*t);return[h?[.52*r*s*cos(TAU*u),.42+.64*r*t,.5*r*s*sin(TAU*u)]:[1.15*s*cos(TAU*u),-1.15+.75*abs(t),.42*s*sin(TAU*u)],h?R:G,1.7]});
+const fork=()=>mesh([{a:1,c:G,f:(u,v)=>[.13*cos(TAU*u),-1.25+v*.95,.13*sin(TAU*u)]},...[[1,R],[-1,B]].map(([s,c])=>({a:2,c:(q,u,v)=>mix(G,c,min(1,v*2.5)),f:(u,v)=>{const x=s*(1-cos(v*1.45))*1.45,y=-.3+1.5*sin(v*1.3);return[x+.13*cos(TAU*u),y+.05*cos(TAU*u),.13*sin(TAU*u)]}})),ball(1.28,1.28,0,.2,.2,.2,R),ball(-1.28,1.28,0,.2,.2,.2,B)]);
+const what=(cnt,t,ex=0)=>join(exact(cnt+ex,i=>{const m=cnt+ex,r=sqrt((i+.5)/m),a=i*2.399963;return[[r*cos(a)*1.4,.72+r*sin(a)*.5,.1*cos(i)],i<cnt?W:D,m>150?2.6:m>60?4:5]}),text([{t,c:B}],{w:2.7,h:1.05,y:-.62}),cnt+ex);
+const globe=(k,good)=>{const f=[{a:1,w:9,c:(q)=>{const la=Math.asin(q[1]/.95)*9/PI,lo=Math.atan2(q[2],q[0])*9/PI;return min(abs(la-round(la)),abs(lo-round(lo)))<.09?(good?B:G):K},f:(u,v)=>{const t=2*v-1,r=sqrt(1-t*t);return[.95*r*cos(TAU*u),.95*t,.95*r*sin(TAU*u)]}}],P=[.1,.35,.88];
+ for(let i=0;i<k;i++){const a=i/k*TAU+.4,b=.85+(i%3)*.22,Q=[P[0]+cos(a)*b,P[1]*.4+sin(a)*b*.9,.15-(i%2)*.3];f.push({a:.09,w:12,c:good?BL:R,f:(u,v,j)=>{let t=v;if(!good&&t>.42&&t<.62)t=t<.52?t-.42:t+.38;const h=.75*sin(PI*t),x=j%3*.008,q=P.map((p,m)=>p+(Q[m]-p)*t),l=hypot(...q)||1,g=(.98+h*.45)/l;return[q[0]*g+x,q[1]*g+x,q[2]*g]}})}return mesh(f)};
+const stairs=()=>mesh([0,1,2,3].map(i=>box(1.14-i*.76,-1.1,0,.7,2-i*.5,.6,i===3?R:i?mix(G,RD,i*.3):W)));
+const scale=()=>{const f=[lathe([[.55,-1.2],[.5,-1.1],[.07,-1],[.05,1]],G),ball(0,1.05,0,.09,.09,.09,W),tube([-1.12,.79,0],[1.12,.8,0],.035,W)];for(const[s,v,c]of[[1,63.05,R],[-1,63.74,B]]){const x=s*1.1,y=-.42;for(let i=0;i<3;i++)f.push({...tube([x,.79,0],[x+.42*cos(i*TAU/3+.5),y,.42*sin(i*TAU/3+.5)],.008,D),w:3});f.push(tr([lathe([[.0,-.1],[.45,0],[.45,.03]],G),lathe([[.3,.03],[.3,.03+v/63.74*.75],[0,.03+v/63.74*.75]],c)],mv(x,y,0)))}return mesh(f)};
+const glass=()=>mesh([{a:3,c:K,f:(u,v)=>{const y=2*v-1,r=.07+.63*Math.pow(abs(y),.75);return[r*cos(TAU*u),y*1.12,r*sin(TAU*u)]}},lathe([[.78,1.12],[.78,1.22],[0,1.22]],G),lathe([[0,-1.22],[.78,-1.22],[.78,-1.12]],G),...[0,1,2].map(i=>tube([.72*cos(i*TAU/3),-1.12,.72*sin(i*TAU/3)],[.72*cos(i*TAU/3),1.12,.72*sin(i*TAU/3)],.02,D)),{a:1.6,c:B,f:(u,v,i)=>{const y=.5*Math.cbrt(v),r=(.05+.6*Math.pow(y,.75))*sqrt((i*.381966)%1);return[r*cos(TAU*u),y,r*sin(TAU*u)]}},{a:.12,w:2,c:R,f:(u,v)=>[.02*cos(TAU*u),-1.0*v,.02*sin(TAU*u)]},{a:3.4,c:R,f:(u,v,i)=>{const h=v,r=.6*(1-h)*sqrt((i*.381966)%1);return[r*cos(TAU*u),-1.1+h*.72,r*sin(TAU*u)]}}]);
+const city=()=>{const f=[];for(let i=0;i<405;i++){const h=.14+((i*7919)%100)/100*.42*(1-min(1,hypot((i%27-13)/13,(floor(i/27)-7)/7)*.62));f.push(box((i%27-13)*.1,-.25,(floor(i/27)-7)*.17,.062,h,.075,i%5?(i%2?B:BD):BL))}return mesh(f,.85)};
+const tree=()=>{const f=[],g=(p,d,l,r,k)=>{const q=p.map((x,i)=>x+d[i]*l);f.push({...tube(p,q,r,k<2?G:BD,r*.68),w:1.3});if(k>3){f.push(ball(...q,.2,.17,.2,k%2?B:BL));return}for(let i=0;i<(k?3:4);i++){const a=i*2.1+k*1.3+p[0]*3,s=.62+k*.06,e=[d[0]*.55+cos(a)*s,d[1]*.8+.12,d[2]*.55+sin(a)*s],m=hypot(...e);g(q,e.map(x=>x/m),l*.72,r*.62,k+1)}};g([0,-1.25,0],[0,1,0],.72,.13,0);const lv=f.filter(x=>!x.w);lv.forEach((x,i)=>x.c=i%3?i%2?B:BD:BL);f.push({a:1.1,c:K,f:(u,v)=>{const r=1.1*sqrt(v);return[r*cos(TAU*u),-1.25,r*.7*sin(TAU*u)]}});return mesh(f)};
+
+/* ---------- background ---------- */
+const oct7=()=>exact(1451,i=>{const h=i>=1200,k=h?i-1200:i,m=h?251:1200,t=k*2.399963,q=(h?.42:.95)*sqrt((k+.5)/m);return[[(h?-1.08:.5)+q*cos(t),(h?-.25:.1)+q*sin(t)*.98,.18*cos(k)],h?Y:W,h?2.3:2]});
+const FR=[['ישראל',-.35,.12],['עזה',-1.12,-.3],['לבנון',-.3,1.05],['איראן',1.12,.62],['תימן',.62,-.62]];
+const fronts=()=>mesh([ball(FR[0][1],FR[0][2],0,.27,.27,.27,W),...FR.slice(1).flatMap(([,x,y],i)=>[{...ball(x,y,0,.2,.2,.2,R),w:1.3},{a:.3,c:(q,u,v)=>mix(G,R,v),f:(u,v)=>{const h=.35*sin(PI*v),d=.02;return[FR[0][1]+(x-FR[0][1])*v+d*cos(TAU*u),FR[0][2]+(y-FR[0][2])*v+d*sin(TAU*u),h]}}])]);
+const day=(d,m,y)=>round((Date.UTC(y,m-1,d)-Date.UTC(2023,9,7))/864e5),EV=new Map([[day(7,10,2023),R],[day(24,11,2023),B],[day(1,12,2023),R],[day(1,10,2024),R],[day(27,11,2024),B],[day(19,1,2025),B],[day(18,3,2025),R],[day(13,6,2025),R],[day(24,6,2025),B],[day(10,10,2025),B],[day(28,2,2026),R],[day(17,4,2026),B]]);
+const YR=[0,366,731,1096,1182],days=()=>exact(1182,i=>{const r=YR.findIndex((y,j)=>i<YR[j+1]),k=i-YR[r],e=EV.get(i);return[[1.5-floor(k/5)*.0411,.95-r*.6+(2-k%5)*.043,e?.12:0],e||G,e?4.2:1.05]});
+
+/* ---------- story ---------- */
+const U={g:['גלובס','https://www.globes.co.il/news/article.aspx?did=1001558609'],gov:['מרכז המידע הממשלתי','https://www.gov.il/BlobFolder/reports/merkaz2026/he/%D7%A9%D7%9C%D7%95%D7%A9%20%D7%A9%D7%A0%D7%99%D7%9D%20%D7%9C%D7%9E%D7%9C%D7%97%D7%9E%D7%94%20-%20%D7%A8%D7%99%D7%9B%D7%95%D7%96%20%D7%A0%D7%AA%D7%95%D7%A0%D7%99%20%D7%9E%D7%99%D7%93%D7%A2%20%D7%95%D7%99%D7%93%D7%A2%20-%20%D7%93%D7%A6%D7%9E%D7%91%D7%A8%202026.pdf'],
+wp:['וושינגטון פוסט','https://www.washingtonpost.com/world/2026/12/29/gaza-death-toll-passes-75000-health-ministry-says/'],mar:['מעריב','https://www.maariv.co.il/news/military/article-1373210'],tw:['The War Zone','https://www.twz.com/32277/here-is-what-each-of-the-pentagons-air-launched-missiles-and-bombs-actually-cost'],mk:['מקור ראשון','https://www.makorrishon.co.il/nrg/online/1/ART2/887/289.html'],
+cal:['כלכליסט','https://www.calcalist.co.il/local_news/article/bk9rjppcwx'],s6:['ויקיפדיה','https://en.wikipedia.org/wiki/Sa%27ar_6-class_corvette'],ir:['Calcalist','https://www.calcalistech.com/ctechnews/article/b1ecvay5we'],gl:['Globes','https://en.globes.co.il/en/article-1001537625'],te:['ביזפורטל, שכר מורה','https://www.bizportal.co.il/career/news/article/20040859'],fl:['מרכז הנדל"ן','https://www.nadlancenter.co.il/article/14515'],so:['מעריב, סורוקה','https://www.maariv.co.il/news/health/article-1247539'],
+sr:['סרוגים','https://www.srugim.co.il/1296510'],in:['ביזפורטל','https://www.bizportal.co.il/guides/news/article/20041286'],idi:['המכון הישראלי לדמוקרטיה','https://www.idi.org.il/articles/67855'],b27:['כלכליסט','https://www.calcalist.co.il/local_news/article/hyodv1sgml'],ra:['דירוג האשראי, דצמבר 2026','https://www.israel-bursa.co.il/guides/israel-credit-rating/'],tm:['TheMarker','https://www.themarker.com/allnews/2026-01-27/ty-article/0000019c-0099-d39f-a5be-3bbd8cad0000'],w12:['ויקיפדיה','https://en.wikipedia.org/wiki/Iran%E2%80%93Israel_war'],w26:['Wikiwand','https://www.wikiwand.com/en/Casualties_of_the_2026_Iran_war'],ki:['כיפה','https://www.kipa.co.il/חדשות/1222543-0/'],
+i24:['i24NEWS','https://www.i24news.tv/he/news/news/defense-news/artc-86bc679a'],npr:['NPR','https://www.npr.org/2025/10/13/g-s1-92205/ceasefire-gaza-war-key-figures'],adl:['ADL','https://www.adl.org/resources/teaching-tool/backgrounder/october-7th-war-timeline-key-events-and-issues'],jns:['JNS','https://www.jns.org/news/israel-news/idf-releases-annual-operational-summary-for-2026'],jin:['JINSA','https://jinsa.org/wp-content/uploads/2026/08/Iran-War-Update-8.17.26.pdf'],pbs:['PBS','https://www.pbs.org/newshour/world/a-look-at-the-hostages-left-in-gaza-by-the-numbers'],
+idf:['צה"ל','https://www.idf.il/%D7%90%D7%AA%D7%A8%D7%99-%D7%99%D7%97%D7%99%D7%93%D7%95%D7%AA/%D7%99%D7%95%D7%9E%D7%9F-%D7%94%D7%9E%D7%9C%D7%97%D7%9E%D7%94/%D7%97%D7%9C%D7%9C%D7%99-%D7%95%D7%A4%D7%A6%D7%95%D7%A2%D7%99-%D7%A6%D7%94-%D7%9C-%D7%91%D7%9E%D7%9C%D7%97%D7%9E%D7%94/'],ih:['ישראל היום, על תחקיר ניו יורק טיימס','https://www.israelhayom.co.il/news/defense/article/17500198'],yh:['Yahoo, על דיווח הארץ','https://www.yahoo.com/news/articles/idf-accepts-gaza-health-ministry-015338372.html'],
+full:['כל המקורות והשיטה','./data/#sources']};
+const CH=['הרקע','החשבון','כלי המלחמה','ימי לחימה','בני אדם','מה אם?','ישראל והעולם','העתיד'];
+/* c chapter · f shape · h headline · t text · n note · u sources · b button · k tone · x burst · a sway · p pitch · l labels · s two sides */
+const ST=[
+{c:0,id:'start',f:()=>text([{t:'הפסד',c:R,z:150},{t:'בנקודות',c:W,z:118}],{h:2.4}),h:'מה המלחמה לקחה מאיתנו',t:'',n:'גררו אצבע על הנקודות והן יזוזו.',b:'איך זה התחיל',k2:['ישר למספרים','bill'],a:.22,x:1},
+{c:0,id:'morning',f:()=>text([{t:'06:29',c:R,z:150},{t:'7.10.2023',c:G,z:70}],{h:2}),h:'שבת בבוקר, שמחת תורה',t:'חמאס פותח במתקפת פתע מרצועת עזה. תחת מטחי רקטות פורצים אלפי מחבלים אל קיבוצים וערים, אל בסיסים ואל מסיבת הנובה.',u:['i24'],b:'היום ההוא',a:.22},
+{c:0,id:'oct7',f:oct7,h:'כ-1,200 נרצחו ונהרגו ביום אחד',t:'רובם אזרחים. 251 בני אדם נחטפו לעזה, בהם תינוקות וקשישים. זה היום הקטלני ביותר ליהודים מאז השואה.',n:'נקודה לכל אדם. צהוב: החטופים.',u:['npr','adl'],b:'המלחמה שפרצה',a:.2},
+{c:0,id:'fronts',f:fronts,h:'מלחמה אחת, הרבה חזיתות',t:'ישראל יוצאת למלחמה בחמאס בעזה. למחרת המתקפה חיזבאללה פותח באש מלבנון, ואחריו מצטרפים החות\'ים מתימן. ב-2024 איראן תוקפת את ישראל ישירות, ובהמשך ישראל יוצאת פעמיים למבצע באיראן.',n:'תרשים, לא מפה מדויקת.',u:['i24'],b:'והיא התארכה',a:.2,l:FR.map(([t,x,y])=>[x,t==='לבנון'?y+.12:y-.64,t])},
+{c:0,id:'days',f:days,h:'1,182 ימים',t:'נקודה לכל יום מאז 7 באוקטובר. הלחימה נעצרה והתחדשה, שוב ושוב.',n:'אדום: לחימה נפתחת או מתחדשת. כחול: הפסקת אש. נכון ל-31.12.2026.',u:['i24','jns'],b:'ומה זה עלה?',a:.14,l:[['שנה ראשונה: עזה, לבנון',.95],['שנה שנייה: לבנון, עזה, איראן',.35],['שנה שלישית: איראן, לבנון',-.25],['שנה רביעית',-.85]].map(([t,y])=>[t==='שנה רביעית'?1.2:0,y-.02,t])},
+{c:0,id:'price',f:()=>text([{t:'מה',c:G,z:90},{t:'המחיר?',c:R,z:140}],{h:2.2}),h:'מכאן סופרים',t:'על ההחלטות שהתקבלו בדרך יש ויכוח עמוק.',n:'הכול בנוי מאותן נקודות. הקישו על צורה והיא תתפרק ותהפוך לדבר אחר.',b:'החשבון',a:.22,x:1},
+{c:1,id:'bill',f:()=>text([{t:'405',c:R,z:150},{t:'מיליארד ₪',c:G,z:58}]),h:'405 מיליארד ₪',k:'red',t:'זה מה שעלתה המלחמה לפי בנק ישראל, עד אפריל 2026. כ-40,100 ₪ לכל תושב, כולל תינוקות.',u:['g'],b:'לפרק את החשבון',a:.22,x:1},
+{c:1,id:'parts',f:()=>cols([[294,R],[58,G],[39,W],[14,RD]],294),h:'לאן הלך הכסף',t:'כמעט שלושה רבעים הלכו לביטחון.',u:['g'],b:'מה הפסיד המשק',l:[[1.125,1.12,'ביטחון','294'],[.375,-.55,'אזרחי','58'],[-.375,-.68,'פיצויים','39'],[-1.125,-.86,'ריבית','14']],a:.3},
+{c:1,id:'gdp',f:()=>ring(),h:'177 מיליארד ₪ שלא נוצרו',t:'המשק ייצר פחות: 8.6% תוצר אבדו עד סוף 2025. זו הפרוסה האדומה.',u:['g'],b:'לכלי המלחמה',a:.5,l:[[0,1.33,'8.6%','']]},
+{c:2,id:'bomb',f:bomb,h:'פצצה מונחית אחת',k:'red',t:'122–178 אלף ₪: פצצה של טון עם ערכת הנחיה.',n:'מחירי רכש של צבא ארה"ב, לפי 3.3 ₪ לדולר.',u:['tw'],b:'לפרק את הפצצה',x:2,a:.6},
+{c:2,id:'teacher',f:teacher,h:'5 עד 8 חודשי עבודה של מורה',k:'blue',t:'אותן נקודות, אותו כסף.',n:'משרה מלאה, כ-22 אלף ₪ בחודש.',u:['te'],b:'שעת טיסה',a:.35},
+{c:2,id:'jet',f:jet,h:'שעת טיסה אחת של F-35',k:'red',t:'115–145 אלף ₪ לכל שעה באוויר.',n:'הערכה ישראלית, לפי 3.3 ₪ לדולר.',u:['mk'],b:'לפרק את המטוס',x:2,a:.7},
+{c:2,id:'book',f:book,h:'חצי שנה של לימודים עם מורה',k:'blue',t:'5 עד 6.6 חודשי עבודה של מורה, על כל שעה באוויר.',u:['te'],b:'מיירט אחד',a:.4},
+{c:2,id:'arrow',f:rocket,h:'מיירט חץ 3',k:'red',t:'כ-2.2 מיליון ₪ לטיל אחד. לרוב משגרים שניים לכל איום.',n:'הערכה ותיקה יותר גבוהה בהרבה: כ-3 מיליון דולר. היירוט עצמו מציל חיים.',u:['cal'],b:'לפרק את הטיל',x:2,a:.6},
+{c:2,id:'home',f:house,h:'כמעט דירה שלמה',k:'blue',t:'דירה ממוצעת בישראל עולה 2.33 מיליון ₪.',u:['fl'],b:'ספינת קרב',a:.6,p:.3},
+{c:2,id:'ship',f:ship,h:'ספינת סער 6',k:'red',t:'כ-450 מיליון ₪ לספינה אחת.',n:'1.8 מיליארד ₪ לארבע ספינות, הסכם מ-2015.',u:['s6'],b:'לפרק את הספינה',x:2,a:.5,p:.22},
+{c:2,id:'hood',f:hood,h:'שכונה של 193 דירות',k:'blue',t:'ספרו אותן: 193 בתים, בית לכל דירה.',u:['fl'],b:'לימי הלחימה',a:.5,p:.65},
+{c:3,id:'reserve',f:crowd,h:'יום אחד של 300,000 מילואימניקים',k:'red',t:'כ-300 מיליון ₪ ליום: התגמול, והעבודה שלא נעשתה.',n:'כל דמות מייצגת 5,000 איש. כ-1,000 ₪ ליום לכל אחד.',u:['sr'],b:'לשלוח אותם הביתה',a:.4,p:.25,x:1},
+{c:3,id:'class',f:klass,h:'1,136 מורים לשנה שלמה',k:'blue',t:'על כל יום כזה.',u:['te'],b:'יום מול איראן',a:.35,p:.12},
+{c:3,id:'iran',f:()=>text([{t:'1.5–1.7',c:R,z:120},{t:'מיליארד ₪ ליום',c:G,z:56}]),h:'יום לחימה מול איראן, 2026',k:'red',t:'העלות הצבאית הממוצעת של יום אחד.',u:['ir'],b:'לפרק את היום',a:.22,x:2},
+{c:3,id:'hospital',f:hosp,h:'מגדל אשפוז וחצי',k:'blue',t:'כמו המגדל החדש בסורוקה, שעולה יותר ממיליארד ₪. על כל יום.',u:['so'],b:'כשהמשק נעצר',a:.5,p:.12},
+{c:3,id:'stop',f:gear,h:'שבוע של משק מושבת',k:'red',t:'9.5 מיליארד ₪ לשבוע, לפי משרד האוצר.',u:['gl'],b:'להפעיל מחדש',a:.6,x:1},
+{c:3,id:'health',f:heart,h:'54 ימים של כל מערכת הבריאות',k:'blue',t:'כל בתי החולים, קופות החולים והתרופות, כמעט חודשיים.',n:'תקציב משרד הבריאות 2026: 63.74 מיליארד ₪.',u:['in'],b:'לבני האדם',a:.5},
+{c:4,id:'people',f:()=>spiral(2074,1.5,()=>W,2,.2),h:'2,074 בני אדם',t:'כל נקודה היא אדם אחד שנהרג בצד הישראלי: 1,053 אנשי כוחות הביטחון, 936 אזרחים ו-85 זרים.',n:'את אלה אנחנו לא ממירים לכסף ולא לשום דבר אחר.',u:['gov'],b:'החטופים',a:.3},
+{c:4,id:'hostages',f:ribbon,h:'255 חטופים',t:'168 חזרו בחיים, בצהוב בהיר. 87 חזרו כחללים, בצהוב כהה.',n:'נקודה לכל אדם. 251 נחטפו ב-7 באוקטובר, וארבעה הוחזקו בעזה עוד לפני כן.',u:['gov','pbs'],b:'הילדים',a:.4},
+{c:4,id:'orphans',f:child,h:'1,216 ילדים התייתמו',t:'כל נקודה היא ילד אחד. 699 מהם איבדו הורה ששירת בכוחות הביטחון.',u:['gov'],b:'המשפחות',a:.4},
+{c:4,id:'families',f:ripples,h:'7,150 בני משפחה שכולים',t:'השכול מתפשט כמו אדווה: 2,143 הורים, 355 אלמנות, 880 יתומים ו-3,772 אחים ואחיות.',n:'משפחות של 1,318 חללי מערכות ישראל. נקודה לכל אדם.',u:['mar'],b:'הפצועים',a:.4,p:.75},
+{c:4,id:'wounded',f:bust,h:'31,000 פצועים',t:'63% מהם מתמודדים עם פגיעה נפשית. אלה הנקודות האדומות.',n:'פצועים חדשים באגף השיקום. כל נקודה מייצגת 10 פצועים.',u:['gov'],b:'בעזה',a:.5},
+{c:4,id:'gaza',f:()=>spiral(7500,1.55,()=>W,1.15,.2),h:'75,000 הרוגים בעזה',t:'כל נקודה כאן מייצגת 10 בני אדם. אילו ציירנו נקודה לכל אחד, היו כאן פי עשרה.',n:'לפי משרד הבריאות בעזה, שבשליטת חמאס. הנתון לא מבחין בין לוחמים לאזרחים.',u:['wp'],b:'מה אם?',a:.3},
+{c:5,id:'whatif',f:fork,h:'חמש פעמים אפשר היה לבחור אחרת',t:'שלוש עסקאות ושני מבצעים. בכל צומת: נקודה לבנה לכל אדם שנהרג אחריו, ובכחול הכסף, במיליארדי ₪.',n:'טווחי העסקאות הם אומדן גס שלנו. ההרוגים בעזה, באיראן ובלבנון מופיעים בעמוד המקורות.',u:['full'],b:'נובמבר 2023',a:.45},
+{c:5,id:'nov-2023',f:()=>what(400,'100–170'),h:'ההפוגה של נובמבר 2023 נמשכת',t:'כ-400 חיילים נפלו מאז בעזה. 100–170 מיליארד ₪.',s:['הלחץ הצבאי הביא את העסקאות הבאות ופגע קשה בחמאס ובחיזבאללה.','אפשר היה להגיע לעסקה דומה מוקדם, ויותר חטופים היו חוזרים בחיים.'],u:['full'],b:'מאי 2024',a:.22},
+{c:5,id:'may-2024',f:()=>what(180,'60–120'),h:'מתווה ביידן מתקבל ב-2024',t:'כ-180 חיילים נפלו מאז בעזה. 60–120 מיליארד ₪.',s:['חיסול סינוואר והמערכה בלבנון לא היו קורים.','התנאים שנחתמו בסוף דומים מאוד למתווה.'],u:['full'],b:'ינואר 2025',a:.22},
+{c:5,id:'jan-2025',f:()=>what(65,'30–50'),h:'הפסקת האש של ינואר 2025 לא קורסת',t:'כ-65 חיילים נפלו מאז בעזה. 30–50 מיליארד ₪.',s:['רק חידוש הלחימה הביא את חמאס להסכם אוקטובר.','החטופים החיים היו חוזרים גם בשלב השני.'],u:['full'],b:'עם כלביא',a:.22},
+{c:5,id:'june-2025',f:()=>what(30,'20'),h:'בלי "עם כלביא"',t:'כ-30 הרוגים בישראל, כ-3,500 פצועים וכ-20 מיליארד ₪ ב-12 ימים.',s:['המבצע עיכב את תוכנית הגרעין והשמיד משגרים.','האורניום כנראה הוצא מראש, ומלחמה גדולה יותר פרצה תוך שנה.'],u:['w12','tm','gov'],b:'שאגת הארי',a:.22},
+{c:5,id:'feb-2026',f:()=>what(72,'35–47',12),h:'בלי "שאגת הארי"',t:'72–84 הרוגים ישראלים, כ-9,200 פצועים ו-35–47 מיליארד ₪.',s:['איראן שיקמה את יכולותיה, והמתנה הייתה מחמירה את האיום.','המשטר שרד, וכך גם מאגר האורניום המועשר.'],u:['w26','ki','gov'],b:'ישראל והעולם',a:.22},
+{c:6,id:'world',f:()=>globe(9,false),h:'תשעה קשרים שנסדקו',t:'תביעה בהאג, צווי מעצר, הורדות דירוג, דעת הקהל בארה"ב, הורייזן אירופה, הנשק מגרמניה, ההכרה במדינה פלסטינית, החרם על האירוויזיון והסנקציות על תנועת נחלה.',n:'קשת אדומה שבורה לכל אירוע, 2024–2026.',u:['full'],b:'דירוג האשראי',a:.8},
+{c:6,id:'rating',f:stairs,h:'שלוש דרגות למטה',t:'דירוג האשראי של ישראל אצל מודי\'ס, מאז 2024. כל דרגה מייקרת את ההלוואות של המדינה.',u:['ra'],b:'ומה השתפר',a:.4,p:.15,l:[[1.14,1.08,'A1',''],[.38,.58,'A2',''],[-.38,.08,'A3',''],[-1.14,-.42,'Baa1','']]},
+{c:6,id:'repair',f:()=>globe(3,true),h:'שלושה קשרים שהתחילו להתאחות',k:'blue',t:'גרמניה הסירה את מגבלות הנשק, מודי\'ס העלתה את התחזית ליציבה, והאיחוד האירופי בוחן מחדש את הצעדים שהציע.',u:['full'],b:'אל העתיד',a:.8},
+{c:7,id:'balance',f:scale,h:'הריבית שוקלת כמו הבריאות',t:'ב-2026 המדינה משלמת 63.05 מיליארד ₪ ריבית על כל חובותיה. תקציב משרד הבריאות: 63.74.',u:['in'],b:'החוב',a:.35,l:[[1.1,-.98,'ריבית','63.05'],[-1.1,-.98,'בריאות','63.74']]},
+{c:7,id:'debt',f:()=>cols([[60.5,G],[67.8,R],[68,R]],68),h:'החוב גדל',t:'החוב הממשלתי ביחס לתוצר.',n:'2026: תחזית. בהגדרה שבנק ישראל ממליץ עליה, 70%.',u:['idi'],b:'הביטחון',a:.35,l:[[1,.95,'2022','60.5%'],[0,1.18,'2025','67.8%'],[-1,1.18,'2026','68%']]},
+{c:7,id:'defence',f:()=>cols([[4.3,G],[7.8,R],[9.4,RD]],9.4),h:'ותקציב הביטחון איתו',t:'הוצאות הביטחון ביחס לתוצר, יותר מפי שניים.',n:'2027: תרחיש של כלכליסט לתקציב של 230 מיליארד ₪ שעדיין לא אושר.',u:['b27'],b:'מי ישלם',a:.35,l:[[1,.03,'2022','4.3%'],[0,.82,'2025','7.8%'],[-1,1.18,'2027','9.4%']]},
+{c:7,id:'hourglass',f:glass,h:'160–200 מיליארד ₪ ריבית',k:'red',t:'זה מה שישולם ב-25 שנה על תוספת החוב מהמלחמה. הזמן הכחול הופך לחוב אדום.',n:'אומדן שלנו: חוב נוסף של כ-160 מיליארד ₪, ריבית של 4%–5%, בלי פירעון.',u:['full'],b:'להפוך את השעון',a:.6,x:2},
+{c:7,id:'city',f:city,h:'405 מגדלי אשפוז',k:'blue',t:'כל הכסף של המלחמה, כעיר אחת. או 1.5 מיליון שנות עבודה של מורה.',n:'מגדל לכל מיליארד ₪. ספרנו: 405.',u:['g','so'],b:'ומה עכשיו?',a:.6,p:.6},
+{c:7,id:'tree',f:tree,h:'אותן נקודות. בחירה אחרת.',k:'blue',t:'כל מה שראיתם נבנה מאותו חומר. השאלה היא רק מה בונים ממנו.',u:['full'],b:'למפה',a:.7}];
+const ICON=[null,'bill','bomb','hospital','people','whatif','world','tree'];
+const MP=[1,2,3,4,5,6,7].map((c,i)=>{const a=PI/2-(i/7)*TAU;return[1.12*cos(a),1.02*sin(a)-.02,.35*sin(a*2),c]});
+const MAP={c:-1,id:'map',h:'הכול קשור בהכול',t:'אותן נקודות בונות את כל העולם הזה. בחרו מקום.',b:'להמשיך',a:.18,l:[],
+f:()=>n=>{const o=blank(n),m=floor(n*.115);MP.forEach(([x,y,z,c],j)=>{const s=ST.find(q=>q.id===ICON[c]),g=place(shape(s,m),x,y,z,.265,c===4?.46:.64)(m);o.p.set(g.p,j*m*3);o.c.set(g.c,j*m*3);o.s.set(g.s,j*m)});
+ for(let i=7*m,k=0;i<n;i++,k++){const a=MP[k%7],b=MP[(k%7+1+(floor(k/7)%3))%7],t=(k*.618034)%1,h=.25*sin(PI*t);put(o,i,[a[0]+(b[0]-a[0])*t,a[1]+(b[1]-a[1])*t,a[2]+(b[2]-a[2])*t-h],k%5?K:D,.55)}return o}};
+const cache={},shape=(s,m)=>()=>{const n=m||N,k=s.id+n;if(!cache[k]){seed=11;let g=s.f();if(typeof g!=='function')g=()=>g;cache[k]=g(n)}const c=cache[k];return{p:c.p.slice(),c:c.c.slice(),s:c.s.slice()}};
+
+/* ---------- beads ---------- */
+const P=new Float32Array(N*3),V=new Float32Array(N*3),T=new Float32Array(N*3),Co=new Float32Array(N*3),Ct=new Float32Array(N*3),Z=new Float32Array(N),Zt=new Float32Array(N),Dl=new Float32Array(N),Rn=new Float32Array(N),buf=new Float32Array(N*7);
+for(let i=0;i<N;i++){Rn[i]=rnd();const a=rnd()*TAU,t=rnd()*2-1,r=2.4*Math.cbrt(rnd());P[i*3]=r*sqrt(1-t*t)*cos(a);P[i*3+1]=r*t;P[i*3+2]=r*sqrt(1-t*t)*sin(a);Co.set(K,i*3)}
+const c=$('c'),gl=c.getContext('webgl',{antialias:false,alpha:false,powerPreference:'high-performance'});
+const calm=matchMedia('(prefers-reduced-motion:reduce)');
+let cur=ST[0],idx=0,last=0,t0=-9,now=0,vw=1,vh=1,dpr=1,cx=0,cy=0,sc=100,tcx=0,tcy=0,tsc=100,yaw=0,uy=0,uv=0,pit=0,labs=[],waves=[],first=true;
+const ptr=new Map();
+function measure(){vw=innerWidth;vh=innerHeight;dpr=min(2,devicePixelRatio||1);const w=round(vw*dpr),h=round(vh*dpr);if(c.width!==w||c.height!==h){c.width=w;c.height=h}
+ const r=$(deep===null?'panel':'deep').getBoundingClientRect();let L=0,Rr=vw,T0=60,B0=vh-8;if(vw>=900)Rr=min(r.left,vw*.62);else B0=max(T0+150,r.top);tcx=(L+Rr)/2;tcy=(T0+B0)/2;tsc=min((Rr-L)*.94/3.3,(B0-T0)*.94/2.75);if(first||calm.matches){cx=tcx;cy=tcy;sc=tsc}}
+function to(s,burst){const o=shape(s)();if(burst&&!calm.matches)for(let i=0;i<N;i++){const j=i*3,l=hypot(P[j],P[j+1],P[j+2])+.2,f=burst*(1+Rn[i]*2.6)/l;V[j]+=P[j]*f+(Rn[(i*7)%N]-.5)*burst;V[j+1]+=P[j+1]*f+(Rn[(i*13)%N]-.5)*burst;V[j+2]+=P[j+2]*f+(Rn[(i*29)%N]-.5)*burst*2}
+ T.set(o.p);Ct.set(o.c);Zt.set(o.s);t0=now;for(let i=0;i<N;i++)Dl[i]=Rn[i]*.38+(P[i*3]+1.6)*.14+(burst?.22:0);if(calm.matches){t0=now-9;P.set(T);V.fill(0);Co.set(Ct);Z.set(Zt)}}
+let M=[1,0,0,0,1,0,0,0,1];const CAM=6;
+function step(dt){const calmN=calm.matches,ps=[...ptr.values()].filter(p=>p.on>.01),act=ps.length||waves.length,RAD=max(46,sc*.46),q=[];
+ for(let i=0;i<N;i++){const j=i*3;let s=(now-t0-Dl[i])/1.15;s=s<0?0:s>1?1:s;s=s*s*(3-2*s);const k=30*s,d=1.5+6.6*s,f=(1-s)*2.6;let x=P[j],y=P[j+1],z=P[j+2],ax=k*(T[j]-x)-d*V[j],ay=k*(T[j+1]-y)-d*V[j+1],az=k*(T[j+2]-z)-d*V[j+2];
+  if(f>.01){ax+=f*(sin(y*2.3+now*.9)+cos(z*1.9))-x*f*.35;ay+=f*(sin(z*2.1+now*.8)+cos(x*2.2))-y*f*.35;az+=f*(sin(x*2+now*.7)+cos(y*1.8))-z*f*.35}
+  else if(!calmN){const w=now*1.1+Rn[i]*TAU;ax+=.05*sin(w);ay+=.05*cos(w*1.1)}
+  if(act){const X=M[0]*x+M[1]*y+M[2]*z,Y=M[3]*x+M[4]*y+M[5]*z,Zz=M[6]*x+M[7]*y+M[8]*z,g=CAM/(CAM-Zz),px=cx+X*sc*g,py=cy-Y*sc*g;let fx=0,fy=0,fz=0;
+   for(const p of ps){const dx=px-p.x,dy=py-p.y,e=dx*dx+dy*dy;if(e<RAD*RAD){const l=sqrt(e)+1,w=(1-l/RAD)*p.on;fx+=dx/l*w*46+p.vx*w*.05;fy-=dy/l*w*46+p.vy*w*.05;fz+=w*16*(Rn[i]-.3);if(q.length<70&&w>.25&&Z[i]>.1&&(i%3===0||N<3000))q.push(X,Y,Zz)}}
+   for(const w of waves){const dx=px-w.x,dy=py-w.y,l=hypot(dx,dy)+1,b=1-abs(l-w.r)/70;if(b>0){const h=b*w.e;fx+=dx/l*h;fy-=dy/l*h;fz+=h*.9}}
+   if(fx||fy||fz){ax+=M[0]*fx+M[3]*fy+M[6]*fz;ay+=M[1]*fx+M[4]*fy+M[7]*fz;az+=M[2]*fx+M[5]*fy+M[8]*fz}}
+  V[j]+=ax*dt;V[j+1]+=ay*dt;V[j+2]+=az*dt;P[j]=x+V[j]*dt;P[j+1]=y+V[j+1]*dt;P[j+2]=z+V[j+2]*dt;
+  const e=min(1,dt*(1+4.5*s));for(let m=0;m<3;m++)Co[j+m]+=(Ct[j+m]-Co[j+m])*e;Z[i]+=((s>.02?Zt[i]:max(Zt[i],Z[i]))-Z[i])*e;
+  const o=i*7;buf[o]=P[j];buf[o+1]=P[j+1];buf[o+2]=P[j+2];buf[o+3]=Co[j];buf[o+4]=Co[j+1];buf[o+5]=Co[j+2];buf[o+6]=Z[i]}
+ return q}
+let prog,lp,vb,lb,u={},lu={};
+function init(){const mk=(v,f)=>{const p=gl.createProgram();for(const[t,s]of[[gl.VERTEX_SHADER,v],[gl.FRAGMENT_SHADER,f]]){const h=gl.createShader(t);gl.shaderSource(h,s);gl.compileShader(h);if(!gl.getShaderParameter(h,gl.COMPILE_STATUS))throw Error(gl.getShaderInfoLog(h));gl.attachShader(p,h)}gl.linkProgram(p);return p};
+ const pj='uniform mat3 m;uniform vec2 v,o;uniform float s;vec4 pj(vec3 q){float g=6./(6.-q.z);vec2 p=o+vec2(q.x,-q.y)*s*g;return vec4(p.x/v.x*2.-1.,1.-p.y/v.y*2.,clamp(-q.z/5.,-.99,.99),1.);}';
+ prog=mk('attribute vec3 p;attribute vec3 c;attribute float z;uniform float d;varying vec3 k;'+pj+'void main(){vec3 q=m*p;gl_Position=pj(q);float g=6./(6.-q.z);gl_PointSize=z<.03?0.:max(1.6,z*s*.0305*g)*d;if(z<.03)gl_Position=vec4(2.,2.,2.,1.);k=c*mix(.3,1.12,smoothstep(-1.5,.9,q.z));}',
+ 'precision mediump float;varying vec3 k;void main(){vec2 q=gl_PointCoord*2.-1.;float r=dot(q,q);if(r>1.)discard;vec3 n=vec3(q.x,-q.y,sqrt(1.-r));float l=.42+.72*max(0.,dot(n,normalize(vec3(-.4,.65,.7))));gl_FragColor=vec4(k*l,1.);}');
+ lp=mk('attribute vec3 p;'+pj+'void main(){gl_Position=pj(p);}','precision mediump float;void main(){gl_FragColor=vec4(.62,.6,.6,.55);}');
+ vb=gl.createBuffer();lb=gl.createBuffer();for(const[p,o]of[[prog,u],[lp,lu]])for(const n of['m','v','o','s','d'])o[n]=gl.getUniformLocation(p,n);gl.enable(gl.DEPTH_TEST);gl.depthFunc(gl.LEQUAL);gl.blendFunc(gl.SRC_ALPHA,gl.ONE_MINUS_SRC_ALPHA)}
+function draw(links){gl.viewport(0,0,c.width,c.height);gl.clearColor(.043,.043,.047,1);gl.clear(gl.COLOR_BUFFER_BIT|gl.DEPTH_BUFFER_BIT);gl.useProgram(prog);gl.uniformMatrix3fv(u.m,false,[M[0],M[3],M[6],M[1],M[4],M[7],M[2],M[5],M[8]]);gl.uniform2f(u.v,vw,vh);gl.uniform2f(u.o,cx,cy);gl.uniform1f(u.s,sc);gl.uniform1f(u.d,dpr);
+ gl.bindBuffer(gl.ARRAY_BUFFER,vb);gl.bufferData(gl.ARRAY_BUFFER,buf,gl.DYNAMIC_DRAW);[['p',3,0],['c',3,12],['z',1,24]].forEach(([n,s,o])=>{const a=gl.getAttribLocation(prog,n);gl.enableVertexAttribArray(a);gl.vertexAttribPointer(a,s,gl.FLOAT,false,28,o)});gl.drawArrays(gl.POINTS,0,N);
+ if(links.length>6){const L=[];for(let i=0;i<links.length;i+=3)for(let j=i+3,k=0;j<links.length&&k<3;j+=3){if(hypot(links[i]-links[j],links[i+1]-links[j+1],links[i+2]-links[j+2])<.34){L.push(links[i],links[i+1],links[i+2],links[j],links[j+1],links[j+2]);k++}}
+  if(L.length){gl.useProgram(lp);gl.enable(gl.BLEND);gl.uniform2f(lu.v,vw,vh);gl.uniform2f(lu.o,cx,cy);gl.uniform1f(lu.s,sc);gl.bindBuffer(gl.ARRAY_BUFFER,lb);gl.bufferData(gl.ARRAY_BUFFER,new Float32Array(L),gl.DYNAMIC_DRAW);for(let i=0;i<3;i++)gl.disableVertexAttribArray(i);const a=gl.getAttribLocation(lp,'p');gl.enableVertexAttribArray(a);gl.vertexAttribPointer(a,3,gl.FLOAT,false,0,0);gl.drawArrays(gl.LINES,0,L.length/3);gl.disable(gl.BLEND)}}}
+function frame(ms){const t=ms/1000,dt=min(.033,max(.001,t-last));last=t;now+=dt;const e=min(1,dt*5);cx+=(tcx-cx)*e;cy+=(tcy-cy)*e;sc+=(tsc-sc)*e;
+ if(![...ptr.values()].some(p=>p.down))uy*=1-dt*.9;uy+=uv*dt;uv*=1-dt*4;const lim=(cur.a||.3)<.25?.6:9;uy=max(-lim,min(lim,uy));
+ yaw=uy+(calm.matches?0:(cur.a||.3)*sin(now*.42));pit+=((cur.p||.06)-pit)*e;const a=cos(yaw),b=sin(yaw),C=cos(pit),S=sin(pit);M=[a,0,b,S*b,C,-S*a,-C*b,S,C*a];
+ waves.forEach(w=>{w.r+=dt*760;w.e*=1-dt*1.7});waves=waves.filter(w=>w.r<max(vw,vh));for(const p of ptr.values()){p.vx*=1-dt*8;p.vy*=1-dt*8;if(!p.down)p.on=max(0,p.on-dt*1.1)}
+ draw(step(dt));const o=min(1,max(0,(now-t0-.9)*2.2));labs.forEach(([el,x,y,z])=>{const X=M[0]*x+M[1]*y+M[2]*z,Y=M[3]*x+M[4]*y+M[5]*z,g=CAM/(CAM-(M[6]*x+M[7]*y+M[8]*z)),hw=el.offsetWidth/2+6;el.style.opacity=calm.matches?1:o;el.style.transform=`translate(${max(hw,min(vw-hw,cx+X*sc*g))}px,${cy-Y*sc*g}px) translate(-50%,-50%)`});requestAnimationFrame(frame)}
+
+/* ---------- the full data, inside the same world ---------- */
+const DEEP={0:{t:'ציר הזמן',b:'ציר הזמן המלא',tl:[
+['7.10.2023',R,'מתקפת חמאס','כ-1,200 נרצחו ונהרגו, 251 נחטפו לעזה.',['i24','npr']],['8.10.2023',R,'חזית הצפון נפתחת','חיזבאללה פותח באש מלבנון.',['i24']],['19.10.2023',R,'החות\'ים מצטרפים','שיגורים מתימן לעבר ישראל.',['i24']],['27.10.2023',R,'התמרון הקרקעי בעזה מתחיל','',['i24']],
+['24.11.2023',B,'הפסקת האש הראשונה','105 חטופים משתחררים. הלחימה מתחדשת אחרי שבוע, ב-1.12.',['i24']],['13.4.2024',R,'איראן תוקפת את ישראל ישירות','מתקפה שנייה באה ב-1.10.2024.',['i24']],['1.10.2024',R,'כניסה קרקעית לדרום לבנון','',['i24']],['27.11.2024',B,'הפסקת אש עם לבנון','',['i24']],
+['19.1.2025',B,'העסקה השנייה','הפסקת אש בעזה ושחרור חטופים.',['i24']],['18.3.2025',R,'הלחימה בעזה מתחדשת','',['i24']],['13.6.2025',R,'מבצע "עם כלביא" באיראן','כ-12 ימים, עד הפסקת האש ב-24.6.',['i24']],['10.10.2025',B,'הפסקת אש בעזה','ב-13.10 משתחררים החטופים החיים שנותרו.',['jns','i24']],
+['26.1.2026',Y,'החטוף האחרון חוזר','גופתו של רן גואילי הושבה לישראל.',['i24']],['28.2.2026',R,'מבצע "שאגת הארי" באיראן','תקיפה משותפת לישראל ולארה"ב. ב-2.3 חיזבאללה חוזר להילחם.',['jns']],['7.4.2026',B,'הפסקת אש בין ארה"ב לאיראן','ב-17.4 נכנסת לתוקף הפסקת אש גם בלבנון.',['jns']],['8.7.2026',R,'ארה"ב ואיראן שוב מחליפות אש','מזכר ההבנות ביניהן, שנחתם ביוני, קורס.',['jin']],
+['31.12.2026',G,'איפה זה עומד','בעזה הפסקת אש, צה"ל מחזיק ביותר ממחצית הרצועה וחמאס לא התפרק מנשקו. כוחות צה"ל נמצאים גם בדרום לבנון.',['jns']]]},
+4:{t:'בני אדם',b:'כל הנתונים על בני אדם',sec:[
+{s:'people',h:'2,074',t:'נהרגו בצד הישראלי',d:[['אנשי כוחות הביטחון',1053],['אזרחים ישראלים',936],['זרים',85]],m:2074,p:['צה"ל לבדו מונה 973 חללים בכל החזיתות.'],w:'נתוני המרכז: נובמבר 2026. צה"ל: דצמבר 2026.',u:['gov','idf']},
+{s:'hostages',h:'255',t:'חטופים',d:[['חזרו בחיים',168,'#ffd02e'],['חזרו כחללים',87,'#a07c18']],m:255,p:['251 נחטפו ב-7 באוקטובר. ארבעה הוחזקו בעזה עוד לפני כן.','41 מהחטופים נהרגו בשבי, לפי תחקיר ניו יורק טיימס. החטוף האחרון הושב ב-26 בינואר 2026.'],w:'',u:['gov','pbs','ih','i24']},
+{s:'orphans',h:'1,216',t:'ילדים התייתמו',d:[['איבדו הורה ששירת בכוחות הביטחון',699],['שאר הילדים',517]],m:1216,p:[],w:'נובמבר 2026.',u:['gov']},
+{s:'families',h:'7,150',t:'בני משפחה שכולים',d:[['אחים ואחיות',3772],['הורים',2143],['יתומים',880],['אלמנות',355]],m:3772,p:['אלה המשפחות של 1,318 חללי מערכות ישראל. לכן מספר היתומים כאן נמוך מ-1,216, שכולל את כל הילדים שהתייתמו.'],w:'אוקטובר 2026.',u:['mar']},
+{s:'wounded',h:'31,000',t:'פצועים חדשים באגף השיקום',d:[['מתמודדים עם פגיעה נפשית','63%','#f0485a',63],['פגיעות אחרות','37%','',37]],m:100,p:[],w:'נכון ל-22 בנובמבר 2026.',u:['gov']},
+{s:'gaza',h:'75,000',t:'הרוגים ברצועת עזה',d:[],p:['לפי משרד הבריאות בעזה, שבשליטת חמאס. הנתון לא מבחין בין לוחמים לאזרחים.','בינואר 2026 דווח שצה"ל מקבל את הערכת המשרד, אז כ-71 אלף. יותר מ-1,800 נהרגו אחרי הפסקת האש של אוקטובר 2025.'],w:'נכון ל-28 בדצמבר 2026.',u:['wp','yh']}]}};
+let deep=null,spy=[],on=null;
+const rgb=c=>c===R?'#f0485a':c===B?'#7db8ee':c===Y?'#ffd02e':'#aaa6a5';
+const srcs=(us,w)=>{const p=el('p','','src');p.append(w?nb(w)+' ':'','מקור: ');us.forEach((k,i)=>{const a=el('a',U[k][0]);a.href=U[k][1];a.target='_blank';a.rel='noopener';p.append(i?', ':'',a)});return p};
+function openDeep(k,hash=1){const D0=DEEP[k];if(!D0)return;deep=k;$('dh').textContent=D0.t;const b=$('db');b.replaceChildren();spy=[];on=null;
+ if(D0.tl){const ol=el('ol');D0.tl.forEach(([d,c,h,t,u])=>{const li=el('li'),m=el('i'),x=el('div');m.style.setProperty('--c',rgb(c));x.append(el('b',d),el('strong',h));if(t)x.append(el('p',nb(t)));x.append(srcs(u));li.append(m,x);ol.append(li);spy.push([li,ST.find(s=>s.id==='days'),day(...d.split('.').map(Number)),c])});b.append(ol)}
+ else D0.sec.forEach(q=>{const x=el('section'),h=el('h3',q.h);h.append(el('small',q.t));x.append(h);q.p.forEach(t=>x.append(el('p',nb(t))));if(q.d.length){const dl=el('dl');q.d.forEach(([t,v,c,z])=>{const r=el('div'),g=el('span','','beads');g.setAttribute('aria-hidden','true');g.style.width=max(10,round((z||v)/q.m*100)/100*(100))+'%';g.style.width=`max(10px,${((z||v)/q.m*100).toFixed(1)}%)`;if(c)g.style.setProperty('--c',c);r.append(el('dt',t),el('dd',typeof v==='number'?v.toLocaleString('he-IL'):v),g);dl.append(r)});x.append(dl)}x.append(srcs(q.u,q.w));b.append(x);spy.push([x,ST.find(s=>s.id===q.s)])});
+ $('panel').hidden=true;$('labels').hidden=true;$('deep').hidden=false;const at=spy.find(q=>q[1]===cur&&q[2]===undefined);$('deep').scrollTop=at?at[0].offsetTop-70:0;measure();look(at||spy[0]);skipLook=1;$('dh').focus({preventScroll:true});if(hash)try{history.replaceState(null,'','#'+cur.id+'/data')}catch(e){}}
+function shut(){if(deep===null)return;const s=on&&on[2]===undefined?on[1]:deep==='0'||deep===0?ST.find(q=>q.id==='days'):cur;deep=null;$('deep').hidden=true;$('panel').hidden=false;$('labels').hidden=false;show(s,0);$('more').focus({preventScroll:true})}
+let skipLook=0;function look(to1){if(deep===null)return;const d=$('deep'),y=d.scrollTop+d.clientHeight*(.2+.75*d.scrollTop/max(1,d.scrollHeight-d.clientHeight));let q=spy[0];for(const s of spy)if(s[0].offsetTop<=y)q=s;if(to1)q=to1;if(q===on)return;const same=on&&on[1]===q[1];on=q;if(!gl)return;
+ if(!same){cur=q[1];to(q[1],.4)}if(q[2]!==undefined){const g=shape(q[1])();Zt.set(g.s);Ct.set(g.c);const i=min(1181,q[2]);Zt[i]=6.5;Ct.set(q[3],i*3)}}
+
+/* ---------- text and controls ---------- */
+const el=(t,x,k)=>{const e=document.createElement(t);if(x)e.textContent=x;if(k)e.className=k;return e};
+CH.forEach(()=>$('bar').append(el('i')));
+const nb=x=>x.replace(/–/g,'\u2060–\u2060').replace(/ ₪/g,'\u00a0₪');
+function show(s,burst){cur=s;const m=s===MAP;if(!m)idx=ST.indexOf(s);$('ch').textContent=m?'מפה':s.id==='start'?'מחיר המלחמה':CH[s.c];$('hd').textContent=nb(s.h);$('hd').className=s.k||'';$('tx').textContent=nb(s.t);
+ const n=$('nt');n.textContent=s.n?nb(s.n)+' ':'';{const k=s.k2,b=$('skip');b.hidden=!(k||m);b.textContent=m?'הרקע':k?k[0]:'';b.onclick=()=>go(ST.find(q=>q.id===(m?'start':k[1])))}{const q=!m&&s.id!=='start'&&(DEEP[s.c]||{b:'כל הנתונים',go:['','','battle','battle','','whatif','diplomacy','future'][s.c]}),b=$('more');b.hidden=!q;if(q){b.textContent=q.b;b.onclick=()=>q.go===undefined?openDeep(s.c):location.assign('./data/'+(q.go&&'#'+q.go))}}
+ (s.u||[]).forEach((k,i)=>{const a=el('a',U[k][0]);a.href=U[k][1];a.target='_blank';a.rel='noopener';n.append(i?', ':k==='full'?'':'מקור: ',a)});
+ const d=$('sd');d.hidden=!s.s;d.replaceChildren();if(s.s)[['התומכים:',0],['המבקרים:',1]].forEach(([x,i])=>{const p=el('p');p.append(el('b',x),s.s[i]);d.append(p)});
+ const nx=ST[idx+1];$('next').textContent=s.b;$('next').className=!m&&nx&&nx.k==='blue'?'toblue':'';$('prev').hidden=!m&&!idx;$('panel').scrollTop=0;[...$('bar').children].forEach((x,i)=>x.className=!m&&i<=s.c?'on':'');
+ $('labels').replaceChildren();labs=[];if(m)MP.forEach(([x,y,z,k])=>{const b=el('button',CH[k]);b.type='button';b.onclick=()=>go(ST.find(q=>q.c===k));$('labels').append(b);labs.push([b,x,y-.42,z])});
+ else(s.l||[]).forEach(([x,y,a,b])=>{const e=el('div');e.append(el('div',a));if(b){const v=el('div',b);v.style.cssText='font:700 24px/1 var(--fd)';e.append(v)}$('labels').append(e);labs.push([e,x,y+.24,0])});
+ measure();if(gl)to(s,burst);first=false;try{history.replaceState(null,'','#'+s.id)}catch(e){}}
+let mapT=0;const go=(s,b=.8)=>show(s,b);
+function next(){if(cur===MAP)return go(ST[idx]);if(idx===ST.length-1)return go(MAP);go(ST[idx+1],cur.x===2?2.3:cur.x?1.5:.5)}
+function prev(){if(cur===MAP)go(ST[idx]);else if(idx)go(ST[idx-1],.5)}
+$('next').onclick=next;$('prev').onclick=prev;$('map').onclick=()=>{if(deep!==null)shut();go(cur===MAP?ST[idx]:MAP)};
+$('shut').onclick=shut;$('deep').addEventListener('scroll',()=>{if(skipLook)skipLook=0;else look()},{passive:true});
+addEventListener('keydown',e=>{if(deep!==null){if(e.key==='Escape')shut();return}if(e.metaKey||e.ctrlKey||e.altKey)return;if(['ArrowLeft','ArrowDown','PageDown'].includes(e.key))next();else if(['ArrowRight','ArrowUp','PageUp'].includes(e.key))prev();else if(e.key==='Escape')$('map').click()});
+let wh=0,wt=0;c.addEventListener('wheel',e=>{e.preventDefault();if(deep!==null){$('deep').scrollTop+=e.deltaY;return}const t=performance.now();if(t-wt<1100)return;wh+=e.deltaY;if(abs(wh)>60){wh>0?next():prev();wh=0;wt=t}},{passive:false});
+c.addEventListener('pointerdown',e=>{try{c.setPointerCapture(e.pointerId)}catch(x){}ptr.set(e.pointerId,{x:e.clientX,y:e.clientY,vx:0,vy:0,on:1,down:1,sx:e.clientX,sy:e.clientY,t:performance.now(),far:0})});
+c.addEventListener('pointermove',e=>{let p=ptr.get(e.pointerId);if(!p){p={x:e.clientX,y:e.clientY,vx:0,vy:0,on:1,far:0};ptr.set(e.pointerId,p)}const dx=e.clientX-p.x,dy=e.clientY-p.y;p.vx+=dx*14;p.vy+=dy*14;p.x=e.clientX;p.y=e.clientY;p.on=1;if(p.down){p.far=max(p.far,hypot(p.x-p.sx,p.y-p.sy));uv+=dx*.055}});
+const up=e=>{const p=ptr.get(e.pointerId);if(!p)return;const tap=p.down&&p.far<9&&performance.now()-p.t<450&&e.type==='pointerup';if(e.pointerType==='mouse'&&e.type==='pointerup')p.down=0;else ptr.delete(e.pointerId);
+ if(tap){waves.push({x:p.x,y:p.y,r:0,e:cur.c===4?34:70});if(deep!==null)return;if(cur===MAP){let b=null,m=1e9;labs.forEach(([el],i)=>{const r=el.getBoundingClientRect(),d=hypot(r.left+r.width/2-p.x,r.top-sc*.2-p.y);if(d<m){m=d;b=MP[i][3]}});if(m<sc*.6)go(ST.find(q=>q.c===b))}
+ else{clearTimeout(mapT);const s=cur;mapT=setTimeout(()=>{if(cur===s&&(s.x||ST[idx+1]?.c===s.c))next()},260)}}};
+c.addEventListener('pointerup',up);c.addEventListener('pointercancel',up);c.addEventListener('pointerleave',e=>{if(!ptr.get(e.pointerId)?.down)ptr.delete(e.pointerId)});
+addEventListener('resize',measure);const ro=new ResizeObserver(measure);ro.observe($('panel'));ro.observe($('deep'));
+const byHash=()=>{const h=location.hash.split('/')[0];return h==='#map'?MAP:ST.find(s=>'#'+s.id===h)};addEventListener('hashchange',()=>{const s=byHash();if(s&&s!==cur)go(s)});
+if(!gl)$('nt').textContent='הדפדפן לא תומך בתצוגה תלת־ממדית. הנתונים מוצגים כטקסט.';else init();
+const start=()=>{const s0=byHash()||ST[0],dd=/\/data$/.test(location.hash);show(s0,0);if(dd)openDeep(s0.c);if(gl)requestAnimationFrame(t=>{last=t/1000;frame(t)})};
+Promise.race([Promise.all([document.fonts.load('700 100px Karantina','הפסד405₪'),document.fonts.load('700 16px Assistant','א')]),new Promise(r=>setTimeout(r,2500))]).then(start,start);
+}
+</script></body></html>
